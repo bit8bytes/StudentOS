@@ -1,0 +1,41 @@
+.auth-card {
+    background: var(--kern-color-layout-background-default);
+    border-radius: calc(var(--kern-metric-border-radius-large) * 2);
+    border: var(--kern-metric-border-width-light) solid var(--kern-color-layout-border-contextual);
+    padding: var(--kern-metric-space-x-large);
+    width: min(26rem, calc(100vw - var(--kern-metric-space-x-large)));
+}
+
+.auth-card__divider {
+    background-color: var(--kern-color-decorative-border-contextual);
+}
+
+.auth-card__brand {
+    text-align: center;
+    margin-bottom: var(--kern-metric-space-x-large);
+}
+
+
+.auth-card__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kern-metric-space-large);
+    margin-top: var(--kern-metric-space-x-large);
+}
+
+
+.auth-card__otp {
+    display: flex;
+    gap: var(--kern-metric-space-small);
+    justify-content: center;
+}
+
+.auth-card__otp .kern-form-input__input {
+    text-align: center;
+}
+
+.auth-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kern-metric-space-x-small);
+}
