@@ -25,5 +25,12 @@
 !.github/
 !.github/**
 
+!*.html
+!*.css
+!*.js
+
+!*.ttf
+!*.woff2
+
 # ...even if they are in subdirectories
 !*/
