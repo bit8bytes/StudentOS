@@ -1,3 +1,5 @@
 # StudentOS
 
-Zentrale Plattform für die schulübergreifende Verwaltung von Anmeldungen und Zuweisungen für die Bildungsgänge AVdual, Jungarbeiter und VABO.
+[![Deutsch](https://img.shields.io/badge/lang-de-blue)](README.de.md)
+
+Central platform for cross-school student management.
