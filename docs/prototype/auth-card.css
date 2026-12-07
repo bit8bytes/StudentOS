@@ -6,10 +6,6 @@
     width: min(26rem, calc(100vw - var(--kern-metric-space-x-large)));
 }
 
-.auth-card__divider {
-    background-color: var(--kern-color-decorative-border-contextual);
-}
-
 .auth-card__brand {
     text-align: center;
     margin-bottom: var(--kern-metric-space-x-large);
