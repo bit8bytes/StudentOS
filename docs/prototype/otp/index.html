@@ -1,46 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sicherheitscode | StudentOS</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css">
-    <link rel="stylesheet" href="../base.css">
-    <link rel="stylesheet" href="../auth-card.css">
-</head>
-<body>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../auth-card.css" />
+  </head>
+  <body>
     <main>
-        <div class="auth-card">
-            <div class="auth-card__brand">
-                <h1 class="kern-title kern-title--large">Sicherheitscode eingeben</h1>
-                <p class="kern-body">Gib deinen Einmalcode ein.</p>
-            </div>
-            <hr class="kern-divider">
-            <form action="../../index.html" method="get">
-                <div class="auth-card__fields">
-                    <div class="kern-form-input">
-                        <label class="kern-label" for="otp-1">Einmalcode</label>
-                        <div class="auth-card__otp">
-                            <input class="kern-form-input__input kern-form-input__input--width-2" id="otp-1" name="otp" type="text" inputmode="numeric" maxlength="1" autocomplete="off" required>
-                            <input class="kern-form-input__input kern-form-input__input--width-2" id="otp-2" name="otp" type="text" inputmode="numeric" maxlength="1" autocomplete="off" required>
-                            <input class="kern-form-input__input kern-form-input__input--width-2" id="otp-3" name="otp" type="text" inputmode="numeric" maxlength="1" autocomplete="off" required>
-                            <input class="kern-form-input__input kern-form-input__input--width-2" id="otp-4" name="otp" type="text" inputmode="numeric" maxlength="1" autocomplete="off" required>
-                            <input class="kern-form-input__input kern-form-input__input--width-2" id="otp-5" name="otp" type="text" inputmode="numeric" maxlength="1" autocomplete="off" required>
-                            <input class="kern-form-input__input kern-form-input__input--width-2" id="otp-6" name="otp" type="text" inputmode="numeric" maxlength="1" autocomplete="off" required>
-                        </div>
-                    </div>
-                    <div class="auth-card__actions">
-                        <button class="kern-btn kern-btn--block kern-btn--primary" type="submit">
-                            <span class="kern-label">Bestätigen</span>
-                        </button>
-                        <a class="kern-btn kern-btn--block kern-btn--tertiary" href="../login/index.html">
-                            <span class="kern-label">Abbrechen</span>
-                        </a>
-                    </div>
-                </div>
-            </form>
+      <div class="auth-card">
+        <div class="auth-card__brand">
+          <h1 class="kern-title kern-title--large">Sicherheitscode eingeben</h1>
+          <p class="kern-body">Gib deinen Einmalcode ein.</p>
         </div>
+        <hr class="kern-divider" />
+        <form action="../inbox/index.html" method="get">
+          <div class="auth-card__fields">
+            <div class="kern-form-input">
+              <label class="kern-label" for="otp-1">Einmalcode</label>
+              <div class="auth-card__otp">
+                <input
+                  class="kern-form-input__input kern-form-input__input--width-2"
+                  id="otp-1"
+                  name="otp"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  autocomplete="off"
+                  required
+                />
+                <input
+                  class="kern-form-input__input kern-form-input__input--width-2"
+                  id="otp-2"
+                  name="otp"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  autocomplete="off"
+                  required
+                />
+                <input
+                  class="kern-form-input__input kern-form-input__input--width-2"
+                  id="otp-3"
+                  name="otp"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  autocomplete="off"
+                  required
+                />
+                <input
+                  class="kern-form-input__input kern-form-input__input--width-2"
+                  id="otp-4"
+                  name="otp"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  autocomplete="off"
+                  required
+                />
+                <input
+                  class="kern-form-input__input kern-form-input__input--width-2"
+                  id="otp-5"
+                  name="otp"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  autocomplete="off"
+                  required
+                />
+                <input
+                  class="kern-form-input__input kern-form-input__input--width-2"
+                  id="otp-6"
+                  name="otp"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+            </div>
+            <div class="auth-card__actions">
+              <button class="kern-btn kern-btn--block kern-btn--primary" type="submit">
+                <span class="kern-label">Bestätigen</span>
+              </button>
+              <a class="kern-btn kern-btn--block kern-btn--tertiary" href="../login/index.html">
+                <span class="kern-label">Abbrechen</span>
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
     </main>
-</body>
+  </body>
 </html>

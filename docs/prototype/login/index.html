@@ -1,49 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anmelden | StudentOS</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css">
-    <link rel="stylesheet" href="../base.css">
-    <link rel="stylesheet" href="../auth-card.css">
-</head>
-<body>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../auth-card.css" />
+  </head>
+  <body>
     <main>
-        <div class="auth-card">
-            <div class="auth-card__brand">
-                <h1 class="kern-title kern-title--large">StudentOS</h1>
-                <p class="kern-body">Melde dich mit deinem Konto an</p>
-            </div>
-            <hr class="kern-divider">
-            <form action="../otp/index.html" method="get">
-                <div class="auth-card__fields">
-                    <div class="kern-form-input">
-                        <label class="kern-label" for="email">E-Mail</label>
-                        <input class="kern-form-input__input" id="email" name="email" type="email" autocomplete="email" required>
-                    </div>
-                    <div class="kern-form-input">
-                        <label class="kern-label" for="password">Passwort</label>
-                        <div class="kern-input-group">
-                            <input class="kern-form-input__input" id="password" name="password" type="password" autocomplete="current-password" required />
-                            <button class="kern-btn kern-btn--secondary" type="button" aria-pressed="false">
-                                <span class="kern-icon kern-icon--visibility-off" aria-hidden="true"></span>
-                                <span class="kern-label kern-sr-only">Passwort anzeigen</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="auth-card__actions">
-                        <button class="kern-btn kern-btn--block kern-btn--primary" type="submit">
-                            <span class="kern-label">Anmelden</span>
-                        </button>
-                        <a class="kern-btn kern-btn--block kern-btn--tertiary" href="../register/index.html">
-                            <span class="kern-label">Registrieren</span>
-                        </a>
-                    </div>
-                </div>
-            </form>
+      <div class="auth-card">
+        <div class="auth-card__brand">
+          <h1 class="kern-title kern-title--large">StudentOS</h1>
+          <p class="kern-body">Melde dich mit deinem Konto an</p>
         </div>
+        <hr class="kern-divider" />
+        <form action="../otp/index.html" method="get">
+          <div class="auth-card__fields">
+            <div class="kern-form-input">
+              <label class="kern-label" for="email">E-Mail</label>
+              <input
+                class="kern-form-input__input"
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="kern-form-input">
+              <label class="kern-label" for="password">Passwort</label>
+              <div class="kern-input-group">
+                <input
+                  class="kern-form-input__input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button class="kern-btn kern-btn--secondary" type="button" aria-pressed="false">
+                  <span class="kern-icon kern-icon--visibility-off" aria-hidden="true"></span>
+                  <span class="kern-label kern-sr-only">Passwort anzeigen</span>
+                </button>
+              </div>
+            </div>
+            <div class="auth-card__actions">
+              <button class="kern-btn kern-btn--block kern-btn--primary" type="submit">
+                <span class="kern-label">Anmelden</span>
+              </button>
+              <a class="kern-btn kern-btn--block kern-btn--tertiary" href="../register/index.html">
+                <span class="kern-label">Registrieren</span>
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
     </main>
-</body>
+  </body>
 </html>
