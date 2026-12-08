@@ -1,4 +1,5 @@
 body {
     color: var(--kern-color-layout-text-default);
     font-family: var(--kern-typography-font-family-default);
+    padding: var(--kern-metric-space-large);
 }
