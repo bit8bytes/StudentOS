@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inbox | StudentOS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=check,group,inbox,logout,settings,unfold_more"
+    />
+    <link rel="stylesheet" href="../app-layout.css" />
+    <link rel="stylesheet" href="inbox.css" />
+  </head>
+  <body>
+    <div class="app-layout app-layout--header">
+      <header class="app-layout__header-bar">
+        <details class="app-context-switcher">
+          <summary class="app-layout__header-org" aria-label="Kontext wechseln: aktuell Meldestelle">
+            <div class="app-layout__header-org-initials" aria-hidden="true">BSZ</div>
+            <div>
+              <span class="app-layout__header-org-name">Berufliches Schulzentrum Musterstadt</span>
+              <span class="app-layout__header-org-context">Meldestelle</span>
+            </div>
+            <span class="material-symbols-rounded app-context-switcher__chevron" aria-hidden="true">unfold_more</span>
+          </summary>
+          <div class="app-dropdown app-context-switcher__dropdown">
+            <a class="app-context-switcher__item" href="school/index.html">
+              <span class="app-context-switcher__item-check" aria-hidden="true"></span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Schule</span>
+              </span>
+            </a>
+            <a class="app-context-switcher__item app-context-switcher__item--current" href="#" aria-current="true">
+              <span class="app-context-switcher__item-check material-symbols-rounded" aria-hidden="true">check</span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Meldestelle</span>
+              </span>
+            </a>
+          </div>
+        </details>
+        <div class="app-layout__header-user">
+          <span class="app-layout__header-user-name kern-label kern-label--small">Max Mustermann</span>
+          <div class="app-layout__header-user-avatar" aria-hidden="true">MM</div>
+        </div>
+      </header>
+
+      <div class="app-layout__body">
+        <aside class="app-layout__sidebar">
+          <nav class="app-layout__sidebar-nav" aria-label="Hauptnavigation">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
+                  <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                  <span class="kern-label">Inbox</span>
+                  <span class="nav-badge" aria-label="3 ausstehende Benachrichtigungen">3</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="#">
+                  <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                  <span class="kern-label">Schüler</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div class="app-layout__sidebar-footer">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="#">
+                  <span class="material-symbols-rounded" aria-hidden="true">settings</span>
+                  <span class="kern-label">Einstellungen</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="../login/index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                  <span class="kern-label">Abmelden</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+        <div class="app-layout__main">
+          <div class="app-layout__page">
+            <header class="app-layout__header">
+              <h1 class="kern-title kern-title--medium" id="inbox-title">
+                <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                Inbox
+              </h1>
+            </header>
+            <main class="app-layout__content">
+              <div class="inbox-content">
+                <table class="kern-table" aria-labelledby="inbox-title">
+                  <thead class="kern-table__head">
+                    <tr class="kern-table__row">
+                      <th scope="col" class="kern-table__header">Ereignis</th>
+                      <th scope="col" class="kern-table__header">Name</th>
+                      <th scope="col" class="kern-table__header">
+                        <details class="col-filter">
+                          <summary>
+                            Bildungsgang
+                            <span class="material-symbols-rounded" aria-hidden="true">unfold_more</span>
+                          </summary>
+                          <div class="app-dropdown" role="group" aria-label="Bildungsgang">
+                            <div class="kern-form-check">
+                              <input
+                                class="kern-form-check__radio"
+                                id="filter-bg-all"
+                                name="filter-bg"
+                                type="radio"
+                                value=""
+                                checked
+                              />
+                              <label class="kern-label" for="filter-bg-all">Alle</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input
+                                class="kern-form-check__radio"
+                                id="filter-bg-vabo"
+                                name="filter-bg"
+                                type="radio"
+                                value="VABO"
+                              />
+                              <label class="kern-label" for="filter-bg-vabo">VABO</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input
+                                class="kern-form-check__radio"
+                                id="filter-bg-avdual"
+                                name="filter-bg"
+                                type="radio"
+                                value="AVdual"
+                              />
+                              <label class="kern-label" for="filter-bg-avdual">AVdual</label>
+                            </div>
+                          </div>
+                        </details>
+                      </th>
+                      <th scope="col" class="kern-table__header">
+                        <details class="col-filter">
+                          <summary>
+                            Datum
+                            <span class="material-symbols-rounded" aria-hidden="true">unfold_more</span>
+                          </summary>
+                          <div class="app-dropdown" role="group" aria-label="Datum">
+                            <div class="kern-form-check">
+                              <input
+                                class="kern-form-check__radio"
+                                id="sort-datum-desc"
+                                name="sort-datum"
+                                type="radio"
+                                value="desc"
+                                checked
+                              />
+                              <label class="kern-label" for="sort-datum-desc">Neueste zuerst</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input
+                                class="kern-form-check__radio"
+                                id="sort-datum-asc"
+                                name="sort-datum"
+                                type="radio"
+                                value="asc"
+                              />
+                              <label class="kern-label" for="sort-datum-asc">Älteste zuerst</label>
+                            </div>
+                          </div>
+                        </details>
+                      </th>
+                      <th scope="col" class="kern-table__header kern-table__header--action">Aktionen</th>
+                    </tr>
+                  </thead>
+                  <tbody class="kern-table__body">
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">Offen für Zuweisung an Schule</td>
+                      <th scope="row" class="kern-table__header" id="max-mustermann">
+                        <a class="kern-link kern-link--no-visited-state app-link--inline" href="#">
+                          Max Mustermann
+                          <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+                        </a>
+                      </th>
+                      <td class="kern-table__cell">VABO</td>
+                      <td class="kern-table__cell">heute, 09:14</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          commandfor="dialog-zuweisen-max-mustermann"
+                          command="show-modal"
+                          aria-describedby="max-mustermann"
+                          type="button"
+                        >
+                          <span class="kern-label">Zuweisen</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">Abgelehnt von BSZ</td>
+                      <th scope="row" class="kern-table__header" id="anna-schmidt">
+                        <a class="kern-link kern-link--no-visited-state app-link--inline" href="#">
+                          Anna Schmidt
+                          <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+                        </a>
+                      </th>
+                      <td class="kern-table__cell">AVdual</td>
+                      <td class="kern-table__cell">gestern, 14:32</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="anna-schmidt"
+                          type="button"
+                        >
+                          <span class="kern-label">Zuweisen</span>
+                        </button>
+                        <button
+                          class="kern-btn kern-btn--tertiary kern-btn--x-small"
+                          commandfor="dialog-endgueltig-ablehnen-anna-schmidt"
+                          command="show-modal"
+                          aria-describedby="anna-schmidt"
+                          type="button"
+                        >
+                          <span class="kern-label">Endgültig ablehnen</span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="kern-dialog app-dialog" id="dialog-zuweisen-max-mustermann" aria-labelledby="dialog-zuweisen-title">
+      <header class="kern-dialog__header">
+        <h2 class="kern-title kern-title--large" id="dialog-zuweisen-title">Schüler zuweisen</h2>
+      </header>
+      <form method="dialog">
+        <section class="kern-dialog__body">
+          <dl class="kern-description-list">
+            <dt class="kern-label kern-label--small">Schüler</dt>
+            <dd class="kern-body">Max Mustermann</dd>
+            <dt class="kern-label kern-label--small">Bildungsgang</dt>
+            <dd class="kern-body">VABO</dd>
+            <dt class="kern-label kern-label--small">Vorgeschlagene Schule</dt>
+            <dd class="kern-body">
+              BSZ Musterstadt
+              <span class="kern-body--muted">(Wunsch 1)</span>
+            </dd>
+          </dl>
+          <div class="kern-form-input">
+            <label class="kern-label" for="zuweisen-schule">
+              Schule ändern
+              <span class="kern-body--muted">(optional)</span>
+            </label>
+            <select class="kern-form-input__input" id="zuweisen-schule" name="schule">
+              <option value="bsz-musterstadt" selected>BSZ Musterstadt</option>
+              <option value="bsz-neustadt">BSZ Neustadt</option>
+            </select>
+          </div>
+        </section>
+        <footer class="kern-dialog__footer">
+          <button class="kern-btn kern-btn--primary" type="submit">
+            <span class="kern-label">Zuweisen</span>
+          </button>
+          <button class="kern-btn kern-btn--tertiary" formnovalidate type="submit">
+            <span class="kern-label">Abbrechen</span>
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog
+      class="kern-dialog app-dialog"
+      id="dialog-endgueltig-ablehnen-anna-schmidt"
+      aria-labelledby="dialog-endgueltig-ablehnen-title"
+    >
+      <header class="kern-dialog__header">
+        <h2 class="kern-title kern-title--large" id="dialog-endgueltig-ablehnen-title">Endgültig ablehnen</h2>
+      </header>
+      <form method="dialog">
+        <section class="kern-dialog__body">
+          <p class="kern-body">
+            Möchten Sie
+            <strong>Anna Schmidt</strong>
+            endgültig ablehnen? Dieser Schritt kann nicht rückgängig gemacht werden.
+          </p>
+          <div class="kern-form-input">
+            <label class="kern-label" for="kommentar-endgueltig-ablehnen">
+              Kommentar
+              <span class="kern-body--muted">(optional)</span>
+            </label>
+            <textarea
+              class="kern-form-input__input"
+              id="kommentar-endgueltig-ablehnen"
+              name="kommentar"
+              rows="3"
+            ></textarea>
+          </div>
+        </section>
+        <footer class="kern-dialog__footer">
+          <button class="kern-btn kern-btn--primary" type="submit">
+            <span class="kern-label">Endgültig ablehnen</span>
+          </button>
+          <button class="kern-btn kern-btn--tertiary" formnovalidate type="submit">
+            <span class="kern-label">Abbrechen</span>
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="inbox.js"></script>
+  </body>
+</html>
