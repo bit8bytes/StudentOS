@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schüler | StudentOS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=check,group,how_to_reg,inbox,logout,school,settings,unfold_more"
+    />
+    <link rel="stylesheet" href="../app-layout.css" />
+    <style>
+      .schueler-search {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--kern-metric-space-default);
+        margin-bottom: var(--kern-metric-space-large);
+      }
+      .schueler-search search {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout app-layout--header">
+      <header class="app-layout__header-bar">
+        <details class="app-context-switcher">
+          <summary class="app-layout__header-org" aria-label="Kontext wechseln: aktuell Meldestelle">
+            <div class="app-layout__header-org-initials" aria-hidden="true">BSZ</div>
+            <div>
+              <span class="app-layout__header-org-name">Berufliches Schulzentrum Musterstadt</span>
+              <span class="app-layout__header-org-context">Meldestelle</span>
+            </div>
+            <span class="material-symbols-rounded app-context-switcher__chevron" aria-hidden="true">unfold_more</span>
+          </summary>
+          <div class="app-dropdown app-context-switcher__dropdown">
+            <a class="app-context-switcher__item" href="school/index.html">
+              <span class="app-context-switcher__item-check" aria-hidden="true"></span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Schule</span>
+              </span>
+            </a>
+            <a class="app-context-switcher__item app-context-switcher__item--current" href="#" aria-current="true">
+              <span class="app-context-switcher__item-check material-symbols-rounded" aria-hidden="true">check</span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Meldestelle</span>
+              </span>
+            </a>
+          </div>
+        </details>
+        <div class="app-layout__header-user">
+          <span class="app-layout__header-user-name kern-label kern-label--small">Max Mustermann</span>
+          <div class="app-layout__header-user-avatar" aria-hidden="true">MM</div>
+        </div>
+      </header>
+
+      <div class="app-layout__body">
+        <aside class="app-layout__sidebar">
+          <nav class="app-layout__sidebar-nav" aria-label="Hauptnavigation">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="../inbox/index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                  <span class="kern-label">Inbox</span>
+                  <span class="nav-badge" aria-label="2 ausstehende Benachrichtigungen">2</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
+                  <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                  <span class="kern-label">Schüler</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div class="app-layout__sidebar-footer">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="#">
+                  <span class="material-symbols-rounded" aria-hidden="true">settings</span>
+                  <span class="kern-label">Einstellungen</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="../login/index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                  <span class="kern-label">Abmelden</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+        <div class="app-layout__main">
+          <div class="app-layout__page">
+            <header class="app-layout__header">
+              <h1 class="kern-title kern-title--medium app-page-title" id="schueler-title">
+                <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                Schüler
+              </h1>
+            </header>
+            <main class="app-layout__content">
+              <div class="app-page-content">
+                <div class="schueler-search">
+                  <search class="kern-form-input">
+                    <label class="kern-label" for="schueler-search">Suche</label>
+                    <input
+                      class="kern-form-input__input"
+                      id="schueler-search"
+                      name="search"
+                      type="search"
+                      placeholder="Name oder Vorname"
+                    />
+                  </search>
+                  <button class="kern-btn kern-btn--primary" type="button" id="schueler-search-btn">
+                    <span class="kern-icon kern-icon--search" aria-hidden="true"></span>
+                    <span class="kern-label">Suchen</span>
+                  </button>
+                </div>
+                <table class="kern-table" aria-labelledby="schueler-title">
+                  <thead class="kern-table__head">
+                    <tr class="kern-table__row">
+                      <th scope="col" class="kern-table__header">
+                        <details class="col-filter">
+                          <summary>
+                            Status
+                            <span class="material-symbols-rounded" aria-hidden="true">unfold_more</span>
+                          </summary>
+                          <div class="app-dropdown" role="group" aria-label="Status">
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-all" name="filter-status" type="radio" value="" checked />
+                              <label class="kern-label" for="filter-status-all">Alle</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-aktiv" name="filter-status" type="radio" value="aktiv" />
+                              <label class="kern-label" for="filter-status-aktiv">Aktiv</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-abgegangen" name="filter-status" type="radio" value="abgegangen" />
+                              <label class="kern-label" for="filter-status-abgegangen">Abgegangen</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-abgemeldet" name="filter-status" type="radio" value="abgemeldet" />
+                              <label class="kern-label" for="filter-status-abgemeldet">Abgemeldet</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-abgebrochen" name="filter-status" type="radio" value="abgebrochen" />
+                              <label class="kern-label" for="filter-status-abgebrochen">Abgebrochen</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-ausstehend" name="filter-status" type="radio" value="ausstehend" />
+                              <label class="kern-label" for="filter-status-ausstehend">Eingeschrieben</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-none" name="filter-status" type="radio" value="none" />
+                              <label class="kern-label" for="filter-status-none">Ohne Status</label>
+                            </div>
+                          </div>
+                        </details>
+                      </th>
+                      <th scope="col" class="kern-table__header">Name</th>
+                      <th scope="col" class="kern-table__header">Vorname</th>
+                      <th scope="col" class="kern-table__header">
+                        <details class="col-filter">
+                          <summary>
+                            Bildungsgang
+                            <span class="material-symbols-rounded" aria-hidden="true">unfold_more</span>
+                          </summary>
+                          <div class="app-dropdown" role="group" aria-label="Bildungsgang">
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-bg-all" name="filter-bg" type="radio" value="" checked />
+                              <label class="kern-label" for="filter-bg-all">Alle</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-bg-vabo" name="filter-bg" type="radio" value="VABO" />
+                              <label class="kern-label" for="filter-bg-vabo">VABO</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-bg-avdual" name="filter-bg" type="radio" value="AVdual" />
+                              <label class="kern-label" for="filter-bg-avdual">AVdual</label>
+                            </div>
+                          </div>
+                        </details>
+                      </th>
+                      <th scope="col" class="kern-table__header">
+                        <details class="col-filter">
+                          <summary>
+                            Schule
+                            <span class="material-symbols-rounded" aria-hidden="true">unfold_more</span>
+                          </summary>
+                          <div class="app-dropdown" role="group" aria-label="Schule">
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-schule-all" name="filter-schule" type="radio" value="" checked />
+                              <label class="kern-label" for="filter-schule-all">Alle</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-schule-bsz" name="filter-schule" type="radio" value="bsz" />
+                              <label class="kern-label" for="filter-schule-bsz">BSZ Musterstadt</label>
+                            </div>
+                            <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-schule-none" name="filter-schule" type="radio" value="none" />
+                              <label class="kern-label" for="filter-schule-none">Ohne Schule</label>
+                            </div>
+                          </div>
+                        </details>
+                      </th>
+                      <th scope="col" class="kern-table__header kern-table__header--action">Aktionen</th>
+                    </tr>
+                  </thead>
+                  <tbody class="kern-table__body">
+                    <tr class="kern-table__row" data-schule="none" data-bg="VABO">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--warning"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span class="kern-label kern-label--small">Offen</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-mustermann">Mustermann</th>
+                      <td class="kern-table__cell">Max</td>
+                      <td class="kern-table__cell">VABO</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-mustermann"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="none" data-bg="AVdual">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--warning"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span class="kern-label kern-label--small">Offen</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-schmidt">Schmidt</th>
+                      <td class="kern-table__cell">Anna</td>
+                      <td class="kern-table__cell">AVdual</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-schmidt"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="bsz" data-bg="VABO">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--warning"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span class="kern-label kern-label--small">Zugewiesen</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-weber">Weber</th>
+                      <td class="kern-table__cell">Tom</td>
+                      <td class="kern-table__cell">VABO</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-weber"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="bsz" data-bg="AVdual">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--warning"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span class="kern-label kern-label--small">Zugewiesen</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-becker">Becker</th>
+                      <td class="kern-table__cell">Laura</td>
+                      <td class="kern-table__cell">AVdual</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-becker"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="bsz" data-slz="aktiv" data-bg="VABO">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--success"><span class="material-symbols-rounded" aria-hidden="true">school</span><span class="kern-label kern-label--small">Aktiv</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-hoffmann">Hoffmann</th>
+                      <td class="kern-table__cell">Kevin</td>
+                      <td class="kern-table__cell">VABO</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-hoffmann"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="none" data-slz="abgebrochen">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--danger"><span class="material-symbols-rounded" aria-hidden="true">school</span><span class="kern-label kern-label--small">Abgebrochen</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-fischer">Fischer</th>
+                      <td class="kern-table__cell">Maria</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-fischer"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="none" data-slz="abgegangen">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--danger"><span class="material-symbols-rounded" aria-hidden="true">school</span><span class="kern-label kern-label--small">Abgegangen</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-mueller">Müller</th>
+                      <td class="kern-table__cell">Karl</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-mueller"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="none" data-slz="abgemeldet">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--warning"><span class="material-symbols-rounded" aria-hidden="true">school</span><span class="kern-label kern-label--small">Abgemeldet</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-zimmermann">Zimmermann</th>
+                      <td class="kern-table__cell">Lisa</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-body--muted">—</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-zimmermann"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="kern-table__row" data-schule="bsz" data-slz="ausstehend" data-bg="VABO">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--info"><span class="material-symbols-rounded" aria-hidden="true">school</span><span class="kern-label kern-label--small">Eingeschrieben</span></span></td>
+                      <th scope="row" class="kern-table__header" id="schueler-schulz">Schulz</th>
+                      <td class="kern-table__cell">Nina</td>
+                      <td class="kern-table__cell">VABO</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell kern-table__cell--action">
+                        <button
+                          class="kern-btn kern-btn--secondary kern-btn--x-small"
+                          aria-describedby="schueler-schulz"
+                          type="button"
+                        >
+                          <span class="kern-label">Details</span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+  <script>
+    const searchInput = document.getElementById('schueler-search');
+    const rows = document.querySelectorAll('.kern-table__body .kern-table__row');
+
+    function filterRows() {
+      const query = searchInput.value.trim().toLowerCase();
+      const schuleValue = document.querySelector('input[name="filter-schule"]:checked')?.value ?? '';
+      const slzValue = document.querySelector('input[name="filter-status"]:checked')?.value ?? '';
+      const bgValue = document.querySelector('input[name="filter-bg"]:checked')?.value ?? '';
+
+      rows.forEach((row) => {
+        const cells = row.querySelectorAll('th, td');
+        const name = cells[1]?.textContent.toLowerCase() ?? '';
+        const vorname = cells[2]?.textContent.toLowerCase() ?? '';
+
+        const matchesQuery = !query || name.includes(query) || vorname.includes(query);
+        const matchesSchule = !schuleValue || row.dataset.schule === schuleValue;
+        const matchesSlz = !slzValue || (slzValue === 'none' ? !row.dataset.slz : row.dataset.slz === slzValue);
+        const matchesBg = !bgValue || row.dataset.bg === bgValue;
+
+        row.hidden = !matchesQuery || !matchesSchule || !matchesSlz || !matchesBg;
+      });
+    }
+
+    searchInput.addEventListener('input', filterRows);
+    document.getElementById('schueler-search-btn').addEventListener('click', filterRows);
+    document.querySelectorAll('input[name="filter-schule"], input[name="filter-status"], input[name="filter-bg"]').forEach(
+      (radio) => radio.addEventListener('change', filterRows)
+    );
+  </script>
+  </body>
+</html>
