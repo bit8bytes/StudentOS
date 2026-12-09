@@ -11,7 +11,6 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=check,group,inbox,logout,settings,unfold_more"
     />
     <link rel="stylesheet" href="../app-layout.css" />
-    <link rel="stylesheet" href="inbox.css" />
   </head>
   <body>
     <div class="app-layout app-layout--header">
@@ -56,11 +55,11 @@
                 <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
                   <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
                   <span class="kern-label">Inbox</span>
-                  <span class="nav-badge" aria-label="3 ausstehende Benachrichtigungen">3</span>
+                  <span class="nav-badge" aria-label="2 ausstehende Benachrichtigungen">2</span>
                 </a>
               </li>
               <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="#">
+                <a class="kern-navbar__link" href="../students/index.html">
                   <span class="material-symbols-rounded" aria-hidden="true">group</span>
                   <span class="kern-label">Schüler</span>
                 </a>
@@ -87,13 +86,13 @@
         <div class="app-layout__main">
           <div class="app-layout__page">
             <header class="app-layout__header">
-              <h1 class="kern-title kern-title--medium" id="inbox-title">
+              <h1 class="kern-title kern-title--medium app-page-title" id="inbox-title">
                 <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
                 Inbox
               </h1>
             </header>
             <main class="app-layout__content">
-              <div class="inbox-content">
+              <div class="app-page-content">
                 <table class="kern-table" aria-labelledby="inbox-title">
                   <thead class="kern-table__head">
                     <tr class="kern-table__row">
