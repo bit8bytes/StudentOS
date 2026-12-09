@@ -151,6 +151,10 @@
                               <label class="kern-label" for="filter-status-abgebrochen">Abgebrochen</label>
                             </div>
                             <div class="kern-form-check">
+                              <input class="kern-form-check__radio" id="filter-status-abgelehnt" name="filter-status" type="radio" value="abgelehnt" />
+                              <label class="kern-label" for="filter-status-abgelehnt">Abgelehnt</label>
+                            </div>
+                            <div class="kern-form-check">
                               <input class="kern-form-check__radio" id="filter-status-ausstehend" name="filter-status" type="radio" value="ausstehend" />
                               <label class="kern-label" for="filter-status-ausstehend">Eingeschrieben</label>
                             </div>
@@ -227,8 +231,8 @@
                         </button>
                       </td>
                     </tr>
-                    <tr class="kern-table__row" data-schule="none" data-bg="AVdual">
-                      <td class="kern-table__cell"><span class="kern-badge kern-badge--warning"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span class="kern-label kern-label--small">Offen</span></span></td>
+                    <tr class="kern-table__row" data-schule="none" data-slz="abgelehnt" data-bg="AVdual">
+                      <td class="kern-table__cell"><span class="kern-badge kern-badge--danger"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span class="kern-label kern-label--small">Abgelehnt</span></span></td>
                       <th scope="row" class="kern-table__header" id="schueler-schmidt">Schmidt</th>
                       <td class="kern-table__cell">Anna</td>
                       <td class="kern-table__cell">AVdual</td>
