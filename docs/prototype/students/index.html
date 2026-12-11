@@ -11,17 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=check,group,how_to_reg,inbox,logout,school,settings,unfold_more"
     />
     <link rel="stylesheet" href="../app-layout.css" />
-    <style>
-      .schueler-search {
-        display: flex;
-        align-items: flex-end;
-        gap: var(--kern-metric-space-default);
-        margin-bottom: var(--kern-metric-space-large);
-      }
-      .schueler-search search {
-        flex: 1;
-      }
-    </style>
+    <link rel="stylesheet" href="students.css" />
   </head>
   <body>
     <div class="app-layout app-layout--header">
@@ -97,10 +87,17 @@
         <div class="app-layout__main">
           <div class="app-layout__page">
             <header class="app-layout__header">
-              <h1 class="kern-title kern-title--medium app-page-title" id="schueler-title">
-                <span class="material-symbols-rounded" aria-hidden="true">group</span>
-                Schüler
-              </h1>
+              <div class="detail-header">
+                <div class="detail-header__title-group">
+                  <h1 class="kern-title kern-title--medium app-page-title" id="schueler-title">
+                    <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                    Schüler
+                  </h1>
+                </div>
+                <a class="kern-btn kern-btn--primary" href="import/index.html">
+                  <span class="kern-label">Schüler importieren</span>
+                </a>
+              </div>
             </header>
             <main class="app-layout__content">
               <div class="app-page-content">

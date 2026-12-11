@@ -64,3 +64,64 @@
 .tab-panel--active {
   display: block;
 }
+
+.schueler-search {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--kern-metric-space-default);
+  margin-bottom: var(--kern-metric-space-large);
+}
+
+.schueler-search search {
+  flex: 1;
+}
+
+.kern-task-list__title {
+  position: relative;
+}
+
+.kern-task-list + .kern-task-list {
+  margin-top: var(--kern-metric-space-large);
+}
+
+.import-method-cards {
+  display: flex;
+  gap: var(--kern-metric-space-large);
+  flex-wrap: wrap;
+  margin-top: var(--kern-metric-space-large);
+}
+
+.import-method-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+  padding: var(--kern-metric-space-x-large);
+  background-color: var(--kern-color-layout-background-hued);
+  border: var(--kern-metric-border-width-light) solid var(--kern-color-layout-border-contextual);
+  border-radius: var(--kern-metric-border-radius-large);
+  text-decoration: none;
+  color: var(--kern-color-layout-text-default);
+  min-width: 240px;
+  flex: 1;
+  max-width: 360px;
+  transition: border-color 0.1s, background-color 0.1s;
+}
+
+.import-method-card:hover {
+  border-color: var(--kern-color-action-default);
+  background-color: var(--kern-color-action-focus-background);
+}
+
+.import-method-card__icon {
+  font-size: 36px;
+  color: var(--kern-color-action-default);
+}
+
+.import-method-card__title {
+  display: block;
+}
+
+.import-method-card__desc {
+  display: block;
+  color: var(--kern-color-layout-text-muted);
+}
