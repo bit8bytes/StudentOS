@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schüler Detail | StudentOS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=arrow_back,check,group,how_to_reg,inbox,logout,person,school,settings,unfold_more"
+    />
+    <link rel="stylesheet" href="../app-layout.css" />
+    <link rel="stylesheet" href="students.css" />
+  </head>
+  <body>
+    <div class="app-layout app-layout--header">
+      <header class="app-layout__header-bar">
+        <details class="app-context-switcher">
+          <summary class="app-layout__header-org" aria-label="Kontext wechseln: aktuell Meldestelle">
+            <div class="app-layout__header-org-initials" aria-hidden="true">BSZ</div>
+            <div>
+              <span class="app-layout__header-org-name">Berufliches Schulzentrum Musterstadt</span>
+              <span class="app-layout__header-org-context">Meldestelle</span>
+            </div>
+            <span class="material-symbols-rounded app-context-switcher__chevron" aria-hidden="true">unfold_more</span>
+          </summary>
+          <div class="app-dropdown app-context-switcher__dropdown">
+            <a class="app-context-switcher__item" href="../students/school/index.html">
+              <span class="app-context-switcher__item-check" aria-hidden="true"></span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Schule</span>
+              </span>
+            </a>
+            <a class="app-context-switcher__item app-context-switcher__item--current" href="#" aria-current="true">
+              <span class="app-context-switcher__item-check material-symbols-rounded" aria-hidden="true">check</span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Meldestelle</span>
+              </span>
+            </a>
+          </div>
+        </details>
+        <div class="app-layout__header-user">
+          <span class="app-layout__header-user-name kern-label kern-label--small">Max Mustermann</span>
+          <div class="app-layout__header-user-avatar" aria-hidden="true">MM</div>
+        </div>
+      </header>
+
+      <div class="app-layout__body">
+        <aside class="app-layout__sidebar">
+          <nav class="app-layout__sidebar-nav" aria-label="Hauptnavigation">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="../inbox/index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                  <span class="kern-label">Inbox</span>
+                  <span class="nav-badge" aria-label="2 ausstehende Benachrichtigungen">2</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                  <span class="kern-label">Schüler</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div class="app-layout__sidebar-footer">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="#">
+                  <span class="material-symbols-rounded" aria-hidden="true">settings</span>
+                  <span class="kern-label">Einstellungen</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="../login/index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                  <span class="kern-label">Abmelden</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="app-layout__main">
+          <div class="app-layout__page">
+            <header class="app-layout__header">
+              <div class="detail-header">
+                <div class="detail-header__title-group">
+                  <h1 class="kern-title kern-title--medium detail-header__name app-page-title">
+                    <span class="material-symbols-rounded" aria-hidden="true">person</span>
+                    Kevin Hoffmann
+                    <span class="kern-badge kern-badge--success">
+                      <span class="material-symbols-rounded" aria-hidden="true">school</span>
+                      <span class="kern-label kern-label--small">Aktiv</span>
+                    </span>
+                  </h1>
+                </div>
+              </div>
+            </header>
+
+            <nav class="page-tabs" aria-label="Schüler Details">
+              <a class="page-tabs__link page-tabs__link--current" href="detail.html" aria-current="page">Übersicht</a>
+              <a class="page-tabs__link" href="education.html">Bildung</a>
+              <a class="page-tabs__link" href="history.html">Verlauf</a>
+            </nav>
+
+            <main class="app-layout__content">
+              <div class="app-page-content">
+                <div class="tab-panel tab-panel--active" id="uebersicht" role="tabpanel">
+                  <div class="form-section">
+                    <fieldset class="kern-fieldset">
+                      <legend class="kern-label kern-label--large">Person</legend>
+                      <div class="kern-fieldset__body">
+                        <div class="form-row">
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="schueler-id">Schüler ID</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-10"
+                              id="schueler-id"
+                              name="schueler-id"
+                              type="text"
+                              value=""
+                            />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="familienname">Familienname</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="familienname"
+                              name="familienname"
+                              type="text"
+                              value="Hoffmann"
+                            />
+                          </div>
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="vorname">Vorname</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="vorname"
+                              name="vorname"
+                              type="text"
+                              value="Kevin"
+                            />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <fieldset class="kern-fieldset" aria-describedby="geburtsdatum-hint">
+                            <legend class="kern-label">Geburtsdatum</legend>
+                            <div class="kern-hint" id="geburtsdatum-hint">Beispielsweise: 17 3 2001</div>
+                            <div class="kern-fieldset__body kern-fieldset__body--horizontal">
+                              <div class="kern-form-input">
+                                <label class="kern-label" for="geburtsdatum-tag">Tag</label>
+                                <input
+                                  class="kern-form-input__input kern-form-input__input--width-2"
+                                  id="geburtsdatum-tag"
+                                  name="geburtsdatum-tag"
+                                  type="text"
+                                  inputmode="numeric"
+                                  value="09"
+                                />
+                              </div>
+                              <div class="kern-form-input">
+                                <label class="kern-label" for="geburtsdatum-monat">Monat</label>
+                                <input
+                                  class="kern-form-input__input kern-form-input__input--width-2"
+                                  id="geburtsdatum-monat"
+                                  name="geburtsdatum-monat"
+                                  type="text"
+                                  inputmode="numeric"
+                                  value="06"
+                                />
+                              </div>
+                              <div class="kern-form-input">
+                                <label class="kern-label" for="geburtsdatum-jahr">Jahr</label>
+                                <input
+                                  class="kern-form-input__input kern-form-input__input--width-4"
+                                  id="geburtsdatum-jahr"
+                                  name="geburtsdatum-jahr"
+                                  type="text"
+                                  inputmode="numeric"
+                                  value="2010"
+                                />
+                              </div>
+                            </div>
+                          </fieldset>
+                        </div>
+                        <div class="form-row">
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="geschlecht">Geschlecht</label>
+                            <div class="kern-form-input__select-wrapper">
+                              <select class="kern-form-input__select" id="geschlecht" name="geschlecht">
+                                <option value="m" selected>m</option>
+                                <option value="w">w</option>
+                                <option value="d">d</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="geburtsort">Geburtsort</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="geburtsort"
+                              name="geburtsort"
+                              type="text"
+                              value="Ludwigsburg"
+                            />
+                          </div>
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="geburtsland">Geburtsland</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="geburtsland"
+                              name="geburtsland"
+                              type="text"
+                              value="Deutschland"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <fieldset class="kern-fieldset">
+                      <legend class="kern-label kern-label--large">Adresse</legend>
+                      <div class="kern-fieldset__body">
+                        <div class="form-row">
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="strasse">Straße</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="strasse"
+                              name="strasse"
+                              type="text"
+                              value="Burgackerstraße"
+                            />
+                          </div>
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="hausnummer">Hausnr.</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-4"
+                              id="hausnummer"
+                              name="hausnummer"
+                              type="text"
+                              value="3/2"
+                            />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="plz">PLZ</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-4"
+                              id="plz"
+                              name="plz"
+                              type="text"
+                              value="74321"
+                            />
+                          </div>
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="ort">Ort</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="ort"
+                              name="ort"
+                              type="text"
+                              value="Bietigheim-Bissingen"
+                            />
+                          </div>
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="teilort">Teilort</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="teilort"
+                              name="teilort"
+                              type="text"
+                              value="Bissingen"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <fieldset class="kern-fieldset">
+                      <legend class="kern-label kern-label--large">Kontakt</legend>
+                      <div class="kern-fieldset__body">
+                        <div class="form-row">
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="handy">Handy</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="handy"
+                              name="handy"
+                              type="tel"
+                              value="0171 12 34 56 78"
+                            />
+                          </div>
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="telefon">Telefon</label>
+                            <input
+                              class="kern-form-input__input kern-form-input__input--width-20"
+                              id="telefon"
+                              name="telefon"
+                              type="tel"
+                              value="07142 800 700"
+                            />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="kern-form-input" style="flex: 1; max-width: 40ch">
+                            <label class="kern-label" for="email">E-Mail-Adresse</label>
+                            <input
+                              class="kern-form-input__input"
+                              id="email"
+                              name="email"
+                              type="email"
+                              autocomplete="email"
+                              value="kevin.hoffmann@gmail.com"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <fieldset class="kern-fieldset">
+                      <legend class="kern-label kern-label--large">Bemerkungen</legend>
+                      <div class="kern-fieldset__body">
+                        <div class="form-row">
+                          <div class="kern-form-input">
+                            <label class="kern-label" for="bemerkungen">Bemerkungen</label>
+                            <textarea
+                              class="kern-form-input__input"
+                              style="flex: 1; max-width: 60ch"
+                              id="bemerkungen"
+                              name="bemerkungen"
+                            ></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <button class="kern-btn kern-btn--primary" type="button">
+                      <span class="kern-label">Speichern</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="tab-panel" id="verlauf" role="tabpanel"></div>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

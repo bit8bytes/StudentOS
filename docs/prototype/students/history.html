@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verlauf – Max Mustermann | StudentOS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=add,check,group,how_to_reg,inbox,logout,person,school,settings,unfold_more"
+    />
+    <link rel="stylesheet" href="../app-layout.css" />
+    <link rel="stylesheet" href="students.css" />
+  </head>
+  <body>
+    <div class="app-layout app-layout--header">
+      <header class="app-layout__header-bar">
+        <details class="app-context-switcher">
+          <summary class="app-layout__header-org" aria-label="Kontext wechseln: aktuell Meldestelle">
+            <div class="app-layout__header-org-initials" aria-hidden="true">BSZ</div>
+            <div>
+              <span class="app-layout__header-org-name">Berufliches Schulzentrum Musterstadt</span>
+              <span class="app-layout__header-org-context">Meldestelle</span>
+            </div>
+            <span class="material-symbols-rounded app-context-switcher__chevron" aria-hidden="true">unfold_more</span>
+          </summary>
+          <div class="app-dropdown app-context-switcher__dropdown">
+            <a class="app-context-switcher__item" href="../students/school/index.html">
+              <span class="app-context-switcher__item-check" aria-hidden="true"></span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Schule</span>
+              </span>
+            </a>
+            <a class="app-context-switcher__item app-context-switcher__item--current" href="#" aria-current="true">
+              <span class="app-context-switcher__item-check material-symbols-rounded" aria-hidden="true">check</span>
+              <span class="app-context-switcher__item-info">
+                <span class="app-context-switcher__item-name">Berufliches Schulzentrum Musterstadt</span>
+                <span class="app-context-switcher__item-type">Meldestelle</span>
+              </span>
+            </a>
+          </div>
+        </details>
+        <div class="app-layout__header-user">
+          <span class="app-layout__header-user-name kern-label kern-label--small">Max Mustermann</span>
+          <div class="app-layout__header-user-avatar" aria-hidden="true">MM</div>
+        </div>
+      </header>
+
+      <div class="app-layout__body">
+        <aside class="app-layout__sidebar">
+          <nav class="app-layout__sidebar-nav" aria-label="Hauptnavigation">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="../inbox/index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                  <span class="kern-label">Inbox</span>
+                  <span class="nav-badge" aria-label="2 ausstehende Benachrichtigungen">2</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                  <span class="kern-label">Schüler</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div class="app-layout__sidebar-footer">
+            <ul class="kern-navbar kern-navbar--vertical">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="#">
+                  <span class="material-symbols-rounded" aria-hidden="true">settings</span>
+                  <span class="kern-label">Einstellungen</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="../login/index.html">
+                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                  <span class="kern-label">Abmelden</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="app-layout__main">
+          <div class="app-layout__page">
+            <header class="app-layout__header">
+              <div class="detail-header">
+                <div class="detail-header__title-group">
+                  <h1 class="kern-title kern-title--medium detail-header__name app-page-title">
+                    <span class="material-symbols-rounded" aria-hidden="true">person</span>
+                    Max Mustermann
+                    <span class="kern-badge kern-badge--success">
+                      <span class="material-symbols-rounded" aria-hidden="true">school</span>
+                      <span class="kern-label kern-label--small">Aktiv</span>
+                    </span>
+                  </h1>
+                </div>
+              </div>
+            </header>
+
+            <nav class="page-tabs" aria-label="Schüler Details">
+              <a class="page-tabs__link" href="detail.html">Übersicht</a>
+              <a class="page-tabs__link" href="education.html">Bildung</a>
+              <a class="page-tabs__link page-tabs__link--current" href="history.html" aria-current="page">Verlauf</a>
+            </nav>
+
+            <main class="app-layout__content">
+              <div class="app-page-content">
+                <table class="kern-table" aria-label="Schülerlogbuch">
+                  <thead class="kern-table__head">
+                    <tr class="kern-table__row">
+                      <th scope="col" class="kern-table__header">Eintrag</th>
+                      <th scope="col" class="kern-table__header">Benutzer</th>
+                      <th scope="col" class="kern-table__header">Organisation</th>
+                      <th scope="col" class="kern-table__header">Datum</th>
+                    </tr>
+                  </thead>
+                  <tbody class="kern-table__body">
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">Exportiert nach ASV-BW</td>
+                      <td class="kern-table__cell">Anna Schmidt</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell"><time datetime="2026-12-10T16:20">10. Dez 2026, 16:20 Uhr</time></td>
+                    </tr>
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">Annahmeschreiben per Post versendet</td>
+                      <td class="kern-table__cell">Anna Schmidt</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell"><time datetime="2026-12-08T09:45">08. Dez 2026, 09:45 Uhr</time></td>
+                    </tr>
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">VABO bei BSZ Musterstadt auf Aktiv gesetzt</td>
+                      <td class="kern-table__cell kern-body--muted">System</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell"><time datetime="2026-12-01T10:16">01. Dez 2026, 10:16 Uhr</time></td>
+                    </tr>
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">VABO bei BSZ Musterstadt auf Angenommen gesetzt</td>
+                      <td class="kern-table__cell">Anna Schmidt</td>
+                      <td class="kern-table__cell">BSZ Musterstadt</td>
+                      <td class="kern-table__cell"><time datetime="2026-12-01T10:15">01. Dez 2026, 10:15 Uhr</time></td>
+                    </tr>
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">VABO bei BSZ Musterstadt auf Zugewiesen gesetzt</td>
+                      <td class="kern-table__cell">Max Mustermann</td>
+                      <td class="kern-table__cell">Meldestelle</td>
+                      <td class="kern-table__cell"><time datetime="2026-11-25T09:00">25. Nov 2026, 09:00 Uhr</time></td>
+                    </tr>
+                    <tr class="kern-table__row">
+                      <td class="kern-table__cell">Anmeldung</td>
+                      <td class="kern-table__cell">Max Mustermann</td>
+                      <td class="kern-table__cell">Meldestelle</td>
+                      <td class="kern-table__cell"><time datetime="2026-11-20T08:30">20. Nov 2026, 08:30 Uhr</time></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
