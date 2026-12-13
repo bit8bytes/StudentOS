@@ -11,6 +11,13 @@
     margin-bottom: var(--kern-metric-space-x-large);
 }
 
+.auth-card__logo {
+    display: block;
+    max-width: 10rem;
+    height: auto;
+    margin-inline: auto;
+}
+
 
 .auth-card__fields {
     display: flex;
