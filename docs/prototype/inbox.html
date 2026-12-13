@@ -1,306 +1,361 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inbox – StudentOS</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css">
-  <link
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inbox – StudentOS</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=group,home,inbox,school,settings,unfold_more"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=group,home,inbox,logout,school,settings,unfold_more"
     />
-  <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="hub.css">
-</head>
-<body>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="hub.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <div class="app-layout__main">
+        <div class="app-layout__page">
+          <header class="kern-header kern-header--border-bottom">
+            <div class="kern-container kern-py-md">
+              <div class="kern-flex kern-flex-row kern-gap-md kern-align-items-center">
+                <!-- Brand -->
+                <div class="kern-flex kern-align-items-center">
+                  <a href="/" aria-label="Zur Startseite">
+                    <img src="studentos-logo-auto.svg" alt="StudentOS" style="height: 2rem" />
+                  </a>
+                </div>
 
-  <div class="app-layout">
+                <!-- Nav + Actions -->
+                <div class="kern-flex kern-gap-md kern-flex-auto kern-justify-content-between kern-align-items-center">
+                  <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
+                    <ul class="kern-navbar">
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link" href="hub.html">
+                          <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                          <span class="kern-label">Zentrale</span>
+                        </a>
+                      </li>
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
+                          <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                          <span class="kern-label">Inbox</span>
+                          <span class="indicator" aria-label="Offene Einträge vorhanden"></span>
+                        </a>
+                      </li>
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link" href="students.html">
+                          <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                          <span class="kern-label">Schüler</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </nav>
 
-    <div class="app-layout__main">
-      <div class="app-layout__page">
-
-        <header class="kern-header kern-header--border-bottom">
-
-          <div class="kern-container kern-py-md">
-            <div class="kern-flex kern-flex-row kern-gap-md kern-align-items-center">
-
-              <!-- Brand -->
-              <div class="kern-flex kern-align-items-center">
-                <a href="/" aria-label="Zur Startseite">
-                  <img src="studentos-logo-auto.svg" alt="StudentOS" style="height:2rem" />
-                </a>
-              </div>
-
-              <!-- Nav + Actions -->
-              <div class="kern-flex kern-gap-md kern-flex-auto kern-justify-content-between kern-align-items-center">
-
-                <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
-                  <ul class="kern-navbar">
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="hub.html">
-                        <span class="material-symbols-rounded" aria-hidden="true">home</span>
-                        <span class="kern-label">Zentrale</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
-                        <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
-                        <span class="kern-label">Inbox</span>
-                        <span class="indicator" aria-label="Offene Einträge vorhanden"></span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="students.html">
-                        <span class="material-symbols-rounded" aria-hidden="true">group</span>
-                        <span class="kern-label">Schüler</span>
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
-
-                <!-- Actions -->
-                <div class="kern-flex kern-align-items-center kern-gap-md">
-                  <div class="user-info">
-                    <div class="user-info__text">
-                      <span class="user-info__name">Max Mustermann</span>
-                      <span class="user-info__org">BSZ Musterstadt · Meldestelle</span>
+                  <!-- Actions -->
+                  <div class="kern-flex kern-align-items-center kern-gap-md">
+                    <div class="kern-menubar kern-hidden kern-flex-lg">
+                      <div class="kern-menubar__group">
+                        <button
+                          class="user-info kern-menubar__trigger"
+                          id="user-menu-trigger"
+                          popovertarget="user-menu"
+                          aria-label="Benutzermenü öffnen oder schließen"
+                          aria-expanded="false"
+                          aria-controls="user-menu"
+                          type="button"
+                        >
+                          <div class="user-info__text">
+                            <span class="user-info__name">Max Mustermann</span>
+                            <span class="user-info__org">BSZ Musterstadt · Meldestelle</span>
+                          </div>
+                          <div class="user-avatar" aria-hidden="true">MM</div>
+                        </button>
+                        <div id="user-menu" popover="auto" class="kern-menubar__panel user-menu">
+                          <nav aria-label="Benutzermenü">
+                            <ul class="kern-navbar kern-navbar--vertical">
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="organizations.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">school</span>
+                                  <span class="kern-label">Schulen</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="login.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                                  <span class="kern-label">Abmelden</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+                        </div>
+                      </div>
                     </div>
-                    <div class="user-avatar" aria-hidden="true">MM</div>
-                  </div>
 
-                  <div class="kern-menubar kern-menubar--anchor-header kern-hidden-lg">
-                    <div class="kern-menubar__group">
-                      <button
-                        class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
-                        popovertarget="inbox-menu-mobile"
-                        aria-label="Menü öffnen oder schließen"
-                        aria-expanded="false"
-                        aria-controls="inbox-menu-mobile"
-                      >
-                        <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
-                        <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
-                      </button>
-                      <div id="inbox-menu-mobile" popover="auto" class="kern-menubar__panel kern-hidden-lg">
-                        <nav aria-label="Mobile Hauptnavigation">
-                          <ul class="kern-navbar kern-navbar--vertical">
-                            <li class="kern-navbar__item">
-                              <a class="kern-navbar__link" href="hub.html">
-                                <span class="material-symbols-rounded" aria-hidden="true">home</span>
-                                <span class="kern-label">Zentrale</span>
-                              </a>
-                            </li>
-                            <li class="kern-navbar__item">
-                              <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
-                                <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
-                                <span class="kern-label">Inbox</span>
-                              </a>
-                            </li>
-                            <li class="kern-navbar__item">
-                              <a class="kern-navbar__link" href="students.html">
-                                <span class="material-symbols-rounded" aria-hidden="true">group</span>
-                                <span class="kern-label">Schüler</span>
-                              </a>
-                            </li>
-                          </ul>
-                        </nav>
+                    <div class="kern-menubar kern-menubar--anchor-header kern-hidden-lg">
+                      <div class="kern-menubar__group">
+                        <button
+                          class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
+                          popovertarget="inbox-menu-mobile"
+                          aria-label="Menü öffnen oder schließen"
+                          aria-expanded="false"
+                          aria-controls="inbox-menu-mobile"
+                        >
+                          <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
+                          <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
+                        </button>
+                        <div id="inbox-menu-mobile" popover="auto" class="kern-menubar__panel kern-hidden-lg">
+                          <nav aria-label="Mobile Hauptnavigation">
+                            <ul class="kern-navbar kern-navbar--vertical">
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="hub.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                                  <span class="kern-label">Zentrale</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
+                                  <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                                  <span class="kern-label">Inbox</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="students.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                                  <span class="kern-label">Schüler</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
-          </div>
-
-        </header>
-
-        <main class="app-layout__content kern-container">
-
-          <header class="page-header">
-            <nav aria-label="Breadcrumb">
-              <ol class="breadcrumb__list">
-                <li class="breadcrumb__item">
-                  <a class="breadcrumb__link" href="hub.html" aria-label="Zentrale">
-                    <span class="material-symbols-rounded" aria-hidden="true">home</span>
-                  </a>
-                </li>
-                <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Inbox</li>
-              </ol>
-            </nav>
-            <h1 class="kern-heading-large">Inbox</h1>
           </header>
 
-          <div class="filter-chips" role="group" aria-label="Nach Ereignistyp filtern">
-            <button class="filter-chip filter-chip--active" data-filter="all" type="button">Alle (5)</button>
-            <button class="filter-chip" data-filter="abgelehnt" type="button">Abgelehnt (1)</button>
-            <button class="filter-chip" data-filter="offen" type="button">Offen (4)</button>
-          </div>
+          <main class="app-layout__content kern-container">
+            <header class="page-header">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb__list">
+                  <li class="breadcrumb__item">
+                    <a class="breadcrumb__link" href="hub.html" aria-label="Zentrale">
+                      <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                    </a>
+                  </li>
+                  <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Inbox</li>
+                </ol>
+              </nav>
+              <h1 class="kern-heading-large">Inbox</h1>
+            </header>
 
-          <div class="kern-overflow-x-auto kern-mt-md">
-          <table class="kern-table" aria-label="Inbox">
-            <thead class="kern-table__head">
-              <tr class="kern-table__row">
-                <th scope="col" class="kern-table__header">Ereignis</th>
-                <th scope="col" class="kern-table__header">Schüler</th>
-                <th scope="col" class="kern-table__header">Datum</th>
-                <th scope="col" class="kern-table__header kern-table__header--action">Aktion</th>
-              </tr>
-            </thead>
-            <tbody class="kern-table__body">
+            <div class="filter-chips" role="group" aria-label="Nach Ereignistyp filtern">
+              <button class="filter-chip filter-chip--active" data-filter="all" type="button">Alle (5)</button>
+              <button class="filter-chip" data-filter="abgelehnt" type="button">Abgelehnt (1)</button>
+              <button class="filter-chip" data-filter="offen" type="button">Offen (4)</button>
+            </div>
 
-              <tr class="kern-table__row" data-event="abgelehnt">
-                <td class="kern-table__cell">
-                  <span class="kern-badge kern-badge--danger">
-                    <span class="kern-label kern-label--small">Zuweisung abgelehnt von Schule</span>
-                  </span>
-                </td>
-                <th scope="row" class="kern-table__header" id="row-meier">
-                  <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
-                  Meier, Tom
-                  <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-                </a>
-                </th>
-                <td class="kern-table__cell">12.12.2026, 19:13</td>
-                <td class="kern-table__cell kern-table__cell--action">
-                  <button class="kern-btn kern-btn--secondary kern-btn--x-small" commandfor="dialog-zuweisen" command="show-modal" aria-describedby="row-meier" type="button">
-                    <span class="kern-label">Neu zuweisen</span>
-                  </button>
-                </td>
-              </tr>
+            <div class="kern-overflow-x-auto kern-mt-md">
+              <table class="kern-table" aria-label="Inbox">
+                <thead class="kern-table__head">
+                  <tr class="kern-table__row">
+                    <th scope="col" class="kern-table__header">Ereignis</th>
+                    <th scope="col" class="kern-table__header">Schüler</th>
+                    <th scope="col" class="kern-table__header">Datum</th>
+                    <th scope="col" class="kern-table__header kern-table__header--action">Aktion</th>
+                  </tr>
+                </thead>
+                <tbody class="kern-table__body">
+                  <tr class="kern-table__row" data-event="abgelehnt">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--danger">
+                        <span class="kern-label kern-label--small">Zuweisung abgelehnt von Schule</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-meier">
+                      <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
+                        Meier, Tom
+                        <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+                      </a>
+                    </th>
+                    <td class="kern-table__cell">12.12.2026, 19:13</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        commandfor="dialog-zuweisen"
+                        command="show-modal"
+                        aria-describedby="row-meier"
+                        type="button"
+                      >
+                        <span class="kern-label">Neu zuweisen</span>
+                      </button>
+                    </td>
+                  </tr>
 
-              <tr class="kern-table__row" data-event="offen">
-                <td class="kern-table__cell">
-                  <span class="kern-badge kern-badge--info">
-                    <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
-                  </span>
-                </td>
-                <th scope="row" class="kern-table__header" id="row-fischer">
-                  <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
-                  Fischer, Lena
-                  <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-                </a>
-                </th>
-                <td class="kern-table__cell">12.12.2026, 19:13</td>
-                <td class="kern-table__cell kern-table__cell--action">
-                  <button class="kern-btn kern-btn--secondary kern-btn--x-small" commandfor="dialog-zuweisen" command="show-modal" aria-describedby="row-fischer" type="button">
-                    <span class="kern-label">Zuweisen</span>
-                  </button>
-                </td>
-              </tr>
+                  <tr class="kern-table__row" data-event="offen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--info">
+                        <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-fischer">
+                      <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
+                        Fischer, Lena
+                        <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+                      </a>
+                    </th>
+                    <td class="kern-table__cell">12.12.2026, 19:13</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        commandfor="dialog-zuweisen"
+                        command="show-modal"
+                        aria-describedby="row-fischer"
+                        type="button"
+                      >
+                        <span class="kern-label">Zuweisen</span>
+                      </button>
+                    </td>
+                  </tr>
 
-              <tr class="kern-table__row" data-event="offen">
-                <td class="kern-table__cell">
-                  <span class="kern-badge kern-badge--info">
-                    <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
-                  </span>
-                </td>
-                <th scope="row" class="kern-table__header" id="row-schulz">
-                  <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
-                  Schulz, Nina
-                  <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-                </a>
-                </th>
-                <td class="kern-table__cell">12.12.2026, 19:13</td>
-                <td class="kern-table__cell kern-table__cell--action">
-                  <button class="kern-btn kern-btn--secondary kern-btn--x-small" commandfor="dialog-zuweisen" command="show-modal" aria-describedby="row-schulz" type="button">
-                    <span class="kern-label">Zuweisen</span>
-                  </button>
-                </td>
-              </tr>
+                  <tr class="kern-table__row" data-event="offen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--info">
+                        <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-schulz">
+                      <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
+                        Schulz, Nina
+                        <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+                      </a>
+                    </th>
+                    <td class="kern-table__cell">12.12.2026, 19:13</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        commandfor="dialog-zuweisen"
+                        command="show-modal"
+                        aria-describedby="row-schulz"
+                        type="button"
+                      >
+                        <span class="kern-label">Zuweisen</span>
+                      </button>
+                    </td>
+                  </tr>
 
-              <tr class="kern-table__row" data-event="offen">
-                <td class="kern-table__cell">
-                  <span class="kern-badge kern-badge--info">
-                    <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
-                  </span>
-                </td>
-                <th scope="row" class="kern-table__header" id="row-wagner">
-                  <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
-                  Wagner, Emma
-                  <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-                </a>
-                </th>
-                <td class="kern-table__cell">12.12.2026, 19:13</td>
-                <td class="kern-table__cell kern-table__cell--action">
-                  <button class="kern-btn kern-btn--secondary kern-btn--x-small" commandfor="dialog-zuweisen" command="show-modal" aria-describedby="row-wagner" type="button">
-                    <span class="kern-label">Zuweisen</span>
-                  </button>
-                </td>
-              </tr>
+                  <tr class="kern-table__row" data-event="offen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--info">
+                        <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-wagner">
+                      <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
+                        Wagner, Emma
+                        <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+                      </a>
+                    </th>
+                    <td class="kern-table__cell">12.12.2026, 19:13</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        commandfor="dialog-zuweisen"
+                        command="show-modal"
+                        aria-describedby="row-wagner"
+                        type="button"
+                      >
+                        <span class="kern-label">Zuweisen</span>
+                      </button>
+                    </td>
+                  </tr>
 
-              <tr class="kern-table__row" data-event="offen">
-                <td class="kern-table__cell">
-                  <span class="kern-badge kern-badge--info">
-                    <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
-                  </span>
-                </td>
-                <th scope="row" class="kern-table__header" id="row-kaya">
-                  <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
-                  Kaya, Zeynep
-                  <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-                </a>
-                </th>
-                <td class="kern-table__cell">11.12.2026, 14:05</td>
-                <td class="kern-table__cell kern-table__cell--action">
-                  <button class="kern-btn kern-btn--secondary kern-btn--x-small" commandfor="dialog-zuweisen" command="show-modal" aria-describedby="row-kaya" type="button">
-                    <span class="kern-label">Zuweisen</span>
-                  </button>
-                </td>
-              </tr>
-
-            </tbody>
-          </table>
-          </div>
-
-        </main>
-
+                  <tr class="kern-table__row" data-event="offen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--info">
+                        <span class="kern-label kern-label--small">Offen für Zuweisung an Schule</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-kaya">
+                      <a class="kern-link kern-link--no-visited-state app-link--inline" href="student.html">
+                        Kaya, Zeynep
+                        <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+                      </a>
+                    </th>
+                    <td class="kern-table__cell">11.12.2026, 14:05</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        commandfor="dialog-zuweisen"
+                        command="show-modal"
+                        aria-describedby="row-kaya"
+                        type="button"
+                      >
+                        <span class="kern-label">Zuweisen</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </main>
+        </div>
       </div>
     </div>
 
-  </div>
-
-
-  <dialog class="kern-dialog" id="dialog-zuweisen" aria-labelledby="dialog-zuweisen-title">
-    <header class="kern-dialog__header">
-      <h2 class="kern-title kern-title--large" id="dialog-zuweisen-title">Schüler zuweisen</h2>
-    </header>
-    <form method="dialog">
-      <section class="kern-dialog__body">
-        <p class="kern-body">Die Schule erhält Zugriff auf den Schüler und kann diesen annehmen, ablehnen oder auf die Warteliste setzen.</p>
-        <div class="kern-form-input kern-mt-md">
-          <label class="kern-label" for="zuweisen-schule">Schule</label>
-          <div class="kern-form-input__select-wrapper">
-            <select class="kern-form-input__select" id="zuweisen-schule" name="schule">
-              <option value="bsz-musterstadt">BSZ Musterstadt (Wunsch 1)</option>
-              <option value="bsz-neustadt">BSZ Neustadt</option>
-            </select>
+    <dialog class="kern-dialog" id="dialog-zuweisen" aria-labelledby="dialog-zuweisen-title">
+      <header class="kern-dialog__header">
+        <h2 class="kern-title kern-title--large" id="dialog-zuweisen-title">Schüler zuweisen</h2>
+      </header>
+      <form method="dialog">
+        <section class="kern-dialog__body">
+          <p class="kern-body">
+            Die Schule erhält Zugriff auf den Schüler und kann diesen annehmen, ablehnen oder auf die Warteliste setzen.
+          </p>
+          <div class="kern-form-input kern-mt-md">
+            <label class="kern-label" for="zuweisen-schule">Schule</label>
+            <div class="kern-form-input__select-wrapper">
+              <select class="kern-form-input__select" id="zuweisen-schule" name="schule">
+                <option value="bsz-musterstadt">BSZ Musterstadt (Wunsch 1)</option>
+                <option value="bsz-neustadt">BSZ Neustadt</option>
+              </select>
+            </div>
           </div>
-        </div>
-      </section>
-      <footer class="kern-dialog__footer">
-        <button class="kern-btn kern-btn--primary" type="submit">
-          <span class="kern-label">Zuweisen</span>
-        </button>
-        <button class="kern-btn kern-btn--tertiary" formnovalidate type="submit">
-          <span class="kern-label">Abbrechen</span>
-        </button>
-      </footer>
-    </form>
-  </dialog>
+        </section>
+        <footer class="kern-dialog__footer">
+          <button class="kern-btn kern-btn--primary" type="submit">
+            <span class="kern-label">Zuweisen</span>
+          </button>
+          <button class="kern-btn kern-btn--tertiary" formnovalidate type="submit">
+            <span class="kern-label">Abbrechen</span>
+          </button>
+        </footer>
+      </form>
+    </dialog>
 
-  <script>
-    document.querySelectorAll('.filter-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('filter-chip--active'));
-        btn.classList.add('filter-chip--active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('.kern-table__body .kern-table__row').forEach(row => {
-          row.hidden = filter !== 'all' && row.dataset.event !== filter;
+    <script>
+      document.querySelectorAll(".filter-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-chip").forEach((b) => b.classList.remove("filter-chip--active"));
+          btn.classList.add("filter-chip--active");
+          const filter = btn.dataset.filter;
+          document.querySelectorAll(".kern-table__body .kern-table__row").forEach((row) => {
+            row.hidden = filter !== "all" && row.dataset.event !== filter;
+          });
         });
       });
-    });
-  </script>
-</body>
+    </script>
+
+    <script>
+      const userMenu = document.getElementById("user-menu");
+      const userMenuTrigger = document.getElementById("user-menu-trigger");
+      userMenu.addEventListener("toggle", (e) => {
+        userMenuTrigger.setAttribute("aria-expanded", e.newState === "open");
+      });
+    </script>
+  </body>
 </html>
