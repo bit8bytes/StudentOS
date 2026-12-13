@@ -1,507 +1,815 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Schüler – StudentOS</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css">
-  <link
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schüler – StudentOS</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=group,home,inbox,settings,more_horiz"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=group,home,inbox,logout,more_horiz,school,settings"
     />
-  <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="hub.css">
-</head>
-<body>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="hub.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <div class="app-layout__main">
+        <div class="app-layout__page">
+          <header class="kern-header kern-header--border-bottom">
+            <div class="kern-container kern-py-md">
+              <div class="kern-flex kern-flex-row kern-gap-md kern-align-items-center">
+                <!-- Brand -->
+                <div class="kern-flex kern-align-items-center">
+                  <a href="/" aria-label="Zur Startseite">
+                    <img src="studentos-logo-auto.svg" alt="StudentOS" style="height: 2rem" />
+                  </a>
+                </div>
 
-  <div class="app-layout">
+                <!-- Nav + Actions -->
+                <div class="kern-flex kern-gap-md kern-flex-auto kern-justify-content-between kern-align-items-center">
+                  <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
+                    <ul class="kern-navbar">
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link" href="hub.html">
+                          <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                          <span class="kern-label">Zentrale</span>
+                        </a>
+                      </li>
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link" href="inbox.html">
+                          <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                          <span class="kern-label">Inbox</span>
+                          <span class="indicator" aria-label="Offene Einträge vorhanden"></span>
+                        </a>
+                      </li>
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
+                          <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                          <span class="kern-label">Schüler</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </nav>
 
-    <div class="app-layout__main">
-      <div class="app-layout__page">
-
-        <header class="kern-header kern-header--border-bottom">
-
-          <div class="kern-container kern-py-md">
-            <div class="kern-flex kern-flex-row kern-gap-md kern-align-items-center">
-
-              <!-- Brand -->
-              <div class="kern-flex kern-align-items-center">
-                <a href="/" aria-label="Zur Startseite">
-                  <img src="studentos-logo-auto.svg" alt="StudentOS" style="height:2rem" />
-                </a>
-              </div>
-
-              <!-- Nav + Actions -->
-              <div class="kern-flex kern-gap-md kern-flex-auto kern-justify-content-between kern-align-items-center">
-
-                <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
-                  <ul class="kern-navbar">
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="hub.html">
-                        <span class="material-symbols-rounded" aria-hidden="true">home</span>
-                        <span class="kern-label">Zentrale</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="inbox.html">
-                        <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
-                        <span class="kern-label">Inbox</span>
-                        <span class="indicator" aria-label="Offene Einträge vorhanden"></span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
-                        <span class="material-symbols-rounded" aria-hidden="true">group</span>
-                        <span class="kern-label">Schüler</span>
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
-
-                <!-- Actions -->
-                <div class="kern-flex kern-align-items-center kern-gap-md">
-                  <div class="user-info">
-                    <div class="user-info__text">
-                      <span class="user-info__name">Max Mustermann</span>
-                      <span class="user-info__org">BSZ Musterstadt · Meldestelle</span>
+                  <!-- Actions -->
+                  <div class="kern-flex kern-align-items-center kern-gap-md">
+                    <div class="kern-menubar kern-hidden kern-flex-lg">
+                      <div class="kern-menubar__group">
+                        <button
+                          class="user-info kern-menubar__trigger"
+                          id="user-menu-trigger"
+                          popovertarget="user-menu"
+                          aria-label="Benutzermenü öffnen oder schließen"
+                          aria-expanded="false"
+                          aria-controls="user-menu"
+                          type="button"
+                        >
+                          <div class="user-info__text">
+                            <span class="user-info__name">Max Mustermann</span>
+                            <span class="user-info__org">BSZ Musterstadt · Meldestelle</span>
+                          </div>
+                          <div class="user-avatar" aria-hidden="true">MM</div>
+                        </button>
+                        <div id="user-menu" popover="auto" class="kern-menubar__panel user-menu">
+                          <nav aria-label="Benutzermenü">
+                            <ul class="kern-navbar kern-navbar--vertical">
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="organizations.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">school</span>
+                                  <span class="kern-label">Schulen</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="login.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                                  <span class="kern-label">Abmelden</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+                        </div>
+                      </div>
                     </div>
-                    <div class="user-avatar" aria-hidden="true">MM</div>
-                  </div>
 
-                  <div class="kern-menubar kern-menubar--anchor-header kern-hidden-lg">
-                    <div class="kern-menubar__group">
-                      <button
-                        class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
-                        popovertarget="students-menu-mobile"
-                        aria-label="Menü öffnen oder schließen"
-                        aria-expanded="false"
-                        aria-controls="students-menu-mobile"
-                      >
-                        <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
-                        <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
-                      </button>
-                      <div id="students-menu-mobile" popover="auto" class="kern-menubar__panel kern-hidden-lg">
-                        <nav aria-label="Mobile Hauptnavigation">
-                          <ul class="kern-navbar kern-navbar--vertical">
-                            <li class="kern-navbar__item">
-                              <a class="kern-navbar__link" href="hub.html">
-                                <span class="material-symbols-rounded" aria-hidden="true">home</span>
-                                <span class="kern-label">Zentrale</span>
-                              </a>
-                            </li>
-                            <li class="kern-navbar__item">
-                              <a class="kern-navbar__link" href="inbox.html">
-                                <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
-                                <span class="kern-label">Inbox</span>
-                              </a>
-                            </li>
-                            <li class="kern-navbar__item">
-                              <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
-                                <span class="material-symbols-rounded" aria-hidden="true">group</span>
-                                <span class="kern-label">Schüler</span>
-                              </a>
-                            </li>
-                          </ul>
-                        </nav>
+                    <div class="kern-menubar kern-menubar--anchor-header kern-hidden-lg">
+                      <div class="kern-menubar__group">
+                        <button
+                          class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
+                          popovertarget="students-menu-mobile"
+                          aria-label="Menü öffnen oder schließen"
+                          aria-expanded="false"
+                          aria-controls="students-menu-mobile"
+                        >
+                          <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
+                          <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
+                        </button>
+                        <div id="students-menu-mobile" popover="auto" class="kern-menubar__panel kern-hidden-lg">
+                          <nav aria-label="Mobile Hauptnavigation">
+                            <ul class="kern-navbar kern-navbar--vertical">
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="hub.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                                  <span class="kern-label">Zentrale</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="inbox.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                                  <span class="kern-label">Inbox</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link kern-navbar__link--current" aria-current="page" href="#">
+                                  <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                                  <span class="kern-label">Schüler</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
-          </div>
-
-        </header>
-
-        <main class="app-layout__content kern-container">
-
-          <header class="page-header">
-            <nav aria-label="Breadcrumb">
-              <ol class="breadcrumb__list">
-                <li class="breadcrumb__item">
-                  <a class="breadcrumb__link" href="hub.html" aria-label="Zentrale">
-                    <span class="material-symbols-rounded" aria-hidden="true">home</span>
-                  </a>
-                </li>
-                <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Schüler</li>
-              </ol>
-            </nav>
-            <h1 class="kern-heading-large">Schüler</h1>
           </header>
 
-          <div class="kern-form-input">
-            <div class="kern-input-group">
-              <input
-                class="kern-form-input__input"
-                id="schueler-search"
-                name="search"
-                type="search"
-                placeholder="Name oder Vorname suchen"
-                aria-label="Schüler suchen"
-              />
-              <button class="kern-btn kern-btn--secondary" type="button" id="schueler-search-btn">
-                <span class="kern-icon kern-icon--search" aria-hidden="true"></span>
-                <span class="kern-label">Suchen</span>
-              </button>
+          <main class="app-layout__content kern-container">
+            <header class="page-header">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb__list">
+                  <li class="breadcrumb__item">
+                    <a class="breadcrumb__link" href="hub.html" aria-label="Zentrale">
+                      <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                    </a>
+                  </li>
+                  <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Schüler</li>
+                </ol>
+              </nav>
+              <div class="kern-flex kern-align-items-center kern-justify-content-between kern-gap-md">
+                <h1 class="kern-heading-large">Schüler</h1>
+                <div class="kern-flex kern-gap-sm">
+                  <a class="kern-btn kern-btn--secondary" href="student-add-manual.html">
+                    <span aria-hidden="true" class="kern-icon kern-icon--add"></span>
+                    <span class="kern-label">Manuelle Eingabe</span>
+                  </a>
+                  <a class="kern-btn kern-btn--primary" href="student-add-import.html">
+                    <span aria-hidden="true" class="kern-icon kern-icon--drive-folder-upload"></span>
+                    <span class="kern-label">Import</span>
+                  </a>
+                </div>
+              </div>
+            </header>
+
+            <div class="kern-form-input">
+              <div class="kern-input-group">
+                <input
+                  class="kern-form-input__input"
+                  id="schueler-search"
+                  name="search"
+                  type="search"
+                  placeholder="Name oder Vorname suchen"
+                  aria-label="Schüler suchen"
+                />
+                <button class="kern-btn kern-btn--secondary" type="button" id="schueler-search-btn">
+                  <span class="kern-icon kern-icon--search" aria-hidden="true"></span>
+                  <span class="kern-label">Suchen</span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div class="filter-chips kern-mt-md" role="group" aria-label="Nach Status filtern">
-            <button class="filter-chip filter-chip--active" data-filter="all" type="button">Alle (13)</button>
-            <button class="filter-chip" data-filter="" type="button">Kein Status (5)</button>
-            <button class="filter-chip" data-filter="aktiv" type="button">Aktiv (2)</button>
-            <button class="filter-chip" data-filter="abgemeldet" type="button">Abgemeldet (2)</button>
-            <button class="filter-chip" data-filter="abgebrochen" type="button">Abgebrochen (2)</button>
-            <button class="filter-chip" data-filter="abgegangen" type="button">Abgegangen (2)</button>
-          </div>
+            <div class="filter-chips kern-mt-md" role="group" aria-label="Nach Status filtern">
+              <button class="filter-chip filter-chip--active" data-filter="all" type="button">Alle (13)</button>
+              <button class="filter-chip" data-filter="" type="button">Kein Status (5)</button>
+              <button class="filter-chip" data-filter="aktiv" type="button">Aktiv (2)</button>
+              <button class="filter-chip" data-filter="abgemeldet" type="button">Abgemeldet (2)</button>
+              <button class="filter-chip" data-filter="abgebrochen" type="button">Abgebrochen (2)</button>
+              <button class="filter-chip" data-filter="abgegangen" type="button">Abgegangen (2)</button>
+            </div>
 
-          <div class="kern-overflow-x-auto kern-mt-md">
-            <table class="kern-table" aria-label="Schülerliste">
-              <thead class="kern-table__head">
-                <tr class="kern-table__row">
-                  <th scope="col" class="kern-table__header">Status</th>
-                  <th scope="col" class="kern-table__header">Name</th>
-                  <th scope="col" class="kern-table__header">Vorname</th>
-                  <th scope="col" class="kern-table__header">Schule</th>
-                  <th scope="col" class="kern-table__header kern-table__header--action">Aktionen</th>
-                </tr>
-              </thead>
-              <tbody class="kern-table__body">
+            <div class="kern-overflow-x-auto kern-mt-md">
+              <table class="kern-table" aria-label="Schülerliste">
+                <thead class="kern-table__head">
+                  <tr class="kern-table__row">
+                    <th scope="col" class="kern-table__header">Status</th>
+                    <th scope="col" class="kern-table__header">Name</th>
+                    <th scope="col" class="kern-table__header">Vorname</th>
+                    <th scope="col" class="kern-table__header">Schule</th>
+                    <th scope="col" class="kern-table__header kern-table__header--action">Aktionen</th>
+                  </tr>
+                </thead>
+                <tbody class="kern-table__body">
+                  <tr class="kern-table__row" data-status="abgebrochen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--danger">
+                        <span class="kern-label kern-label--small">Abgebrochen</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-becker">Becker</th>
+                    <td class="kern-table__cell">Laura</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-becker"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-becker"
+                        aria-describedby="row-becker"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-becker" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="abgebrochen">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--danger">
-                                      <span class="kern-label kern-label--small">Abgebrochen</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-becker">Becker</th>
-                  <td class="kern-table__cell">Laura</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-becker"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-becker" aria-describedby="row-becker" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-becker" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="">
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <th scope="row" class="kern-table__header" id="row-fischer-lena">Fischer</th>
+                    <td class="kern-table__cell">Lena</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-fischer-lena"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-fischer-lena"
+                        aria-describedby="row-fischer-lena"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-fischer-lena" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="">
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <th scope="row" class="kern-table__header" id="row-fischer-lena">Fischer</th>
-                  <td class="kern-table__cell">Lena</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-fischer-lena"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-fischer-lena" aria-describedby="row-fischer-lena" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-fischer-lena" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="abgebrochen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--danger">
+                        <span class="kern-label kern-label--small">Abgebrochen</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-fischer">Fischer</th>
+                    <td class="kern-table__cell">Maria</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-fischer"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-fischer"
+                        aria-describedby="row-fischer"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-fischer" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="abgebrochen">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--danger">
-                                      <span class="kern-label kern-label--small">Abgebrochen</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-fischer">Fischer</th>
-                  <td class="kern-table__cell">Maria</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-fischer"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-fischer" aria-describedby="row-fischer" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-fischer" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="aktiv">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--success">
+                        <span class="kern-label kern-label--small">Aktiv</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-hoffmann">Hoffmann</th>
+                    <td class="kern-table__cell">Kevin</td>
+                    <td class="kern-table__cell">BSZ Musterstadt</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-hoffmann"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-hoffmann"
+                        aria-describedby="row-hoffmann"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-hoffmann" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="aktiv">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--success">
-                                      <span class="kern-label kern-label--small">Aktiv</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-hoffmann">Hoffmann</th>
-                  <td class="kern-table__cell">Kevin</td>
-                  <td class="kern-table__cell">BSZ Musterstadt</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-hoffmann"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-hoffmann" aria-describedby="row-hoffmann" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-hoffmann" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="">
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <th scope="row" class="kern-table__header" id="row-kaya">Kaya</th>
+                    <td class="kern-table__cell">Zeynep</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-kaya"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-kaya"
+                        aria-describedby="row-kaya"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-kaya" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="">
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <th scope="row" class="kern-table__header" id="row-kaya">Kaya</th>
-                  <td class="kern-table__cell">Zeynep</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-kaya"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-kaya" aria-describedby="row-kaya" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-kaya" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="">
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <th scope="row" class="kern-table__header" id="row-meier">Meier</th>
+                    <td class="kern-table__cell">Tom</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-meier"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-meier"
+                        aria-describedby="row-meier"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-meier" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="">
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <th scope="row" class="kern-table__header" id="row-meier">Meier</th>
-                  <td class="kern-table__cell">Tom</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-meier"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-meier" aria-describedby="row-meier" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-meier" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="abgegangen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--danger">
+                        <span class="kern-label kern-label--small">Abgegangen</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-mueller">Müller</th>
+                    <td class="kern-table__cell">Karl</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-mueller"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-mueller"
+                        aria-describedby="row-mueller"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-mueller" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="abgegangen">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--danger">
-                                      <span class="kern-label kern-label--small">Abgegangen</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-mueller">Müller</th>
-                  <td class="kern-table__cell">Karl</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-mueller"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-mueller" aria-describedby="row-mueller" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-mueller" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="aktiv">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--success">
+                        <span class="kern-label kern-label--small">Aktiv</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-mustermann">Mustermann</th>
+                    <td class="kern-table__cell">Max</td>
+                    <td class="kern-table__cell">BSZ Musterstadt</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-mustermann"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-mustermann"
+                        aria-describedby="row-mustermann"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-mustermann" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="aktiv">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--success">
-                                      <span class="kern-label kern-label--small">Aktiv</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-mustermann">Mustermann</th>
-                  <td class="kern-table__cell">Max</td>
-                  <td class="kern-table__cell">BSZ Musterstadt</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-mustermann"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-mustermann" aria-describedby="row-mustermann" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-mustermann" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="abgegangen">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--danger">
+                        <span class="kern-label kern-label--small">Abgegangen</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-schmidt">Schmidt</th>
+                    <td class="kern-table__cell">Anna</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-schmidt"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-schmidt"
+                        aria-describedby="row-schmidt"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-schmidt" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="abgegangen">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--danger">
-                                      <span class="kern-label kern-label--small">Abgegangen</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-schmidt">Schmidt</th>
-                  <td class="kern-table__cell">Anna</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-schmidt"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-schmidt" aria-describedby="row-schmidt" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-schmidt" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="">
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <th scope="row" class="kern-table__header" id="row-schulz">Schulz</th>
+                    <td class="kern-table__cell">Nina</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-schulz"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-schulz"
+                        aria-describedby="row-schulz"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-schulz" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="">
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <th scope="row" class="kern-table__header" id="row-schulz">Schulz</th>
-                  <td class="kern-table__cell">Nina</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-schulz"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-schulz" aria-describedby="row-schulz" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-schulz" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="">
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <th scope="row" class="kern-table__header" id="row-wagner">Wagner</th>
+                    <td class="kern-table__cell">Emma</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-wagner"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-wagner"
+                        aria-describedby="row-wagner"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-wagner" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="">
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <th scope="row" class="kern-table__header" id="row-wagner">Wagner</th>
-                  <td class="kern-table__cell">Emma</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-wagner"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-wagner" aria-describedby="row-wagner" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-wagner" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
+                  <tr class="kern-table__row" data-status="abgemeldet">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--warning">
+                        <span class="kern-label kern-label--small">Abgemeldet</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-weber">Weber</th>
+                    <td class="kern-table__cell">Tom</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-weber"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-weber"
+                        aria-describedby="row-weber"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-weber" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
 
-                <tr class="kern-table__row" data-status="abgemeldet">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--warning">
-                                      <span class="kern-label kern-label--small">Abgemeldet</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-weber">Weber</th>
-                  <td class="kern-table__cell">Tom</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-weber"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-weber" aria-describedby="row-weber" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-weber" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
-
-                <tr class="kern-table__row" data-status="abgemeldet">
-                  <td class="kern-table__cell">
-                    <span class="kern-badge kern-badge--warning">
-                                      <span class="kern-label kern-label--small">Abgemeldet</span>
-                    </span>
-                  </td>
-                  <th scope="row" class="kern-table__header" id="row-zimmermann">Zimmermann</th>
-                  <td class="kern-table__cell">Lisa</td>
-                  <td class="kern-table__cell kern-body--muted">—</td>
-                  <td class="kern-table__cell kern-table__cell--action">
-                    <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="student.html" aria-describedby="row-zimmermann"><span class="kern-label">Details</span></a>
-                    <button class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon" type="button" aria-label="Weitere Aktionen" popovertarget="actions-zimmermann" aria-describedby="row-zimmermann" aria-haspopup="menu">
-                      <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
-                    </button>
-                    <ul id="actions-zimmermann" popover="auto" class="row-actions__menu" role="menu">
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Exportieren</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button></li>
-                      <li role="none"><button class="row-actions__item" type="button" role="menuitem">Status setzen</button></li>
-                      <li role="none"><a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a></li>
-                    </ul>
-                  </td>
-                </tr>
-
-              </tbody>
-            </table>
-          </div>
-
-        </main>
-
+                  <tr class="kern-table__row" data-status="abgemeldet">
+                    <td class="kern-table__cell">
+                      <span class="kern-badge kern-badge--warning">
+                        <span class="kern-label kern-label--small">Abgemeldet</span>
+                      </span>
+                    </td>
+                    <th scope="row" class="kern-table__header" id="row-zimmermann">Zimmermann</th>
+                    <td class="kern-table__cell">Lisa</td>
+                    <td class="kern-table__cell kern-body--muted">—</td>
+                    <td class="kern-table__cell kern-table__cell--action">
+                      <a
+                        class="kern-btn kern-btn--secondary kern-btn--x-small"
+                        href="student.html"
+                        aria-describedby="row-zimmermann"
+                      >
+                        <span class="kern-label">Details</span>
+                      </a>
+                      <button
+                        class="kern-btn kern-btn--secondary kern-btn--x-small kern-btn--icon"
+                        type="button"
+                        aria-label="Weitere Aktionen"
+                        popovertarget="actions-zimmermann"
+                        aria-describedby="row-zimmermann"
+                        aria-haspopup="menu"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+                      </button>
+                      <ul id="actions-zimmermann" popover="auto" class="row-actions__menu" role="menu">
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Exportieren</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Notiz erstellen</button>
+                        </li>
+                        <li role="none">
+                          <button class="row-actions__item" type="button" role="menuitem">Status setzen</button>
+                        </li>
+                        <li role="none">
+                          <a class="row-actions__item" href="history.html" role="menuitem">Auskunft geben</a>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </main>
+        </div>
       </div>
     </div>
 
-  </div>
+    <script>
+      const searchInput = document.getElementById("schueler-search");
+      const rows = document.querySelectorAll(".kern-table__body .kern-table__row");
+      let activeFilter = "all";
 
-  <script>
-    const searchInput = document.getElementById('schueler-search');
-    const rows = document.querySelectorAll('.kern-table__body .kern-table__row');
-    let activeFilter = 'all';
+      function filterRows() {
+        const query = searchInput.value.trim().toLowerCase();
+        rows.forEach((row) => {
+          const cells = row.querySelectorAll("th, td");
+          const name = cells[1]?.textContent.toLowerCase() ?? "";
+          const vorname = cells[2]?.textContent.toLowerCase() ?? "";
+          const matchesQuery = !query || name.includes(query) || vorname.includes(query);
+          const matchesChip = activeFilter === "all" || row.dataset.status === activeFilter;
+          row.hidden = !matchesQuery || !matchesChip;
+        });
+      }
 
-    function filterRows() {
-      const query = searchInput.value.trim().toLowerCase();
-      rows.forEach(row => {
-        const cells = row.querySelectorAll('th, td');
-        const name = cells[1]?.textContent.toLowerCase() ?? '';
-        const vorname = cells[2]?.textContent.toLowerCase() ?? '';
-        const matchesQuery = !query || name.includes(query) || vorname.includes(query);
-        const matchesChip = activeFilter === 'all' || row.dataset.status === activeFilter;
-        row.hidden = !matchesQuery || !matchesChip;
+      searchInput.addEventListener("input", filterRows);
+      document.getElementById("schueler-search-btn").addEventListener("click", filterRows);
+
+      document.querySelectorAll(".filter-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-chip").forEach((b) => b.classList.remove("filter-chip--active"));
+          btn.classList.add("filter-chip--active");
+          activeFilter = btn.dataset.filter;
+          filterRows();
+        });
       });
-    }
 
-    searchInput.addEventListener('input', filterRows);
-    document.getElementById('schueler-search-btn').addEventListener('click', filterRows);
-
-    document.querySelectorAll('.filter-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('filter-chip--active'));
-        btn.classList.add('filter-chip--active');
-        activeFilter = btn.dataset.filter;
-        filterRows();
+      document.querySelectorAll(".row-actions__menu").forEach((menu) => {
+        const trigger = document.querySelector(`[popovertarget="${menu.id}"]`);
+        if (!trigger) return;
+        menu.addEventListener("beforetoggle", (e) => {
+          if (e.newState === "open") {
+            const rect = trigger.getBoundingClientRect();
+            menu.style.top = `${rect.bottom + 4}px`;
+            menu.style.right = `${window.innerWidth - rect.right}px`;
+          }
+        });
       });
-    });
+    </script>
 
-    document.querySelectorAll('.row-actions__menu').forEach(menu => {
-      const trigger = document.querySelector(`[popovertarget="${menu.id}"]`);
-      if (!trigger) return;
-      menu.addEventListener('beforetoggle', (e) => {
-        if (e.newState === 'open') {
-          const rect = trigger.getBoundingClientRect();
-          menu.style.top = `${rect.bottom + 4}px`;
-          menu.style.right = `${window.innerWidth - rect.right}px`;
-        }
+    <script>
+      const userMenu = document.getElementById("user-menu");
+      const userMenuTrigger = document.getElementById("user-menu-trigger");
+      userMenu.addEventListener("toggle", (e) => {
+        userMenuTrigger.setAttribute("aria-expanded", e.newState === "open");
       });
-    });
-  </script>
-
-</body>
+    </script>
+  </body>
 </html>
