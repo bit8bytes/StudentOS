@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schulen – StudentOS</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=group,home,inbox,logout,school"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="hub.css" />
+    <style>
+      .org-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--kern-metric-space-default);
+        max-width: 48rem;
+      }
+
+      .org-item {
+        display: flex;
+        align-items: center;
+        gap: var(--kern-metric-space-default);
+        padding: var(--kern-metric-space-default) var(--kern-metric-space-large);
+        border: var(--kern-metric-border-width-light) solid var(--kern-color-layout-border-contextual);
+        border-radius: var(--kern-metric-border-radius-large);
+        background: var(--kern-color-layout-background-default);
+      }
+
+      .org-item--active {
+        border-color: var(--kern-color-action-default);
+        border-width: var(--kern-metric-border-width-default);
+      }
+
+      .org-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--kern-metric-dimension-3x-large);
+        height: var(--kern-metric-dimension-3x-large);
+        border-radius: var(--kern-metric-border-radius-large);
+        background-color: var(--kern-color-action-default);
+        color: var(--kern-color-action-on-default);
+        font-size: var(--kern-typography-font-size-static-small);
+        font-weight: 600;
+        flex-shrink: 0;
+        letter-spacing: 0.03em;
+      }
+
+      .org-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .org-info__name {
+        font-weight: var(--kern-typography-font-weight-semi-bold);
+        font-size: var(--kern-typography-font-size-static-medium);
+        color: var(--kern-color-layout-text-default);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .org-info__role {
+        font-size: var(--kern-typography-font-size-static-small);
+        color: var(--kern-color-layout-text-muted);
+      }
+
+      .org-item--muted {
+        opacity: 0.5;
+      }
+
+      .org-action {
+        display: flex;
+        align-items: center;
+        gap: var(--kern-metric-space-small);
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout">
+      <div class="app-layout__main">
+        <div class="app-layout__page">
+          <header class="kern-header kern-header--border-bottom">
+            <div class="kern-container kern-py-md">
+              <div class="kern-flex kern-flex-row kern-gap-md kern-align-items-center">
+                <!-- Brand -->
+                <div class="kern-flex kern-align-items-center">
+                  <a href="/" aria-label="Zur Startseite">
+                    <img src="studentos-logo-auto.svg" alt="StudentOS" style="height: 2rem" />
+                  </a>
+                </div>
+
+                <!-- Nav + Actions -->
+                <div class="kern-flex kern-gap-md kern-flex-auto kern-justify-content-between kern-align-items-center">
+                  <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
+                    <ul class="kern-navbar">
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link" href="hub.html">
+                          <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                          <span class="kern-label">Zentrale</span>
+                        </a>
+                      </li>
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link" href="inbox.html">
+                          <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                          <span class="kern-label">Inbox</span>
+                        </a>
+                      </li>
+                      <li class="kern-navbar__item">
+                        <a class="kern-navbar__link" href="students.html">
+                          <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                          <span class="kern-label">Schüler</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </nav>
+
+                  <!-- Actions -->
+                  <div class="kern-flex kern-align-items-center kern-gap-md">
+                    <div class="kern-menubar kern-hidden kern-flex-lg">
+                      <div class="kern-menubar__group">
+                        <button
+                          class="user-info kern-menubar__trigger"
+                          id="user-menu-trigger"
+                          popovertarget="user-menu"
+                          aria-label="Benutzermenü öffnen oder schließen"
+                          aria-expanded="false"
+                          aria-controls="user-menu"
+                          type="button"
+                        >
+                          <div class="user-info__text">
+                            <span class="user-info__name">Max Mustermann</span>
+                            <span class="user-info__org">BSZ Musterstadt · Meldestelle</span>
+                          </div>
+                          <div class="user-avatar" aria-hidden="true">MM</div>
+                        </button>
+                        <div id="user-menu" popover="auto" class="kern-menubar__panel user-menu">
+                          <nav aria-label="Benutzermenü">
+                            <ul class="kern-navbar kern-navbar--vertical">
+                              <li class="kern-navbar__item">
+                                <a
+                                  class="kern-navbar__link kern-navbar__link--current"
+                                  href="organizations.html"
+                                  aria-current="page"
+                                >
+                                  <span class="material-symbols-rounded" aria-hidden="true">school</span>
+                                  <span class="kern-label">Schulen</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="login.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                                  <span class="kern-label">Abmelden</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="kern-menubar kern-menubar--anchor-header kern-hidden-lg">
+                      <div class="kern-menubar__group">
+                        <button
+                          class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
+                          popovertarget="org-menu-mobile"
+                          aria-label="Menü öffnen oder schließen"
+                          aria-expanded="false"
+                          aria-controls="org-menu-mobile"
+                        >
+                          <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
+                          <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
+                        </button>
+                        <div id="org-menu-mobile" popover="auto" class="kern-menubar__panel kern-hidden-lg">
+                          <nav aria-label="Mobile Hauptnavigation">
+                            <ul class="kern-navbar kern-navbar--vertical">
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="hub.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                                  <span class="kern-label">Zentrale</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="inbox.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">inbox</span>
+                                  <span class="kern-label">Inbox</span>
+                                </a>
+                              </li>
+                              <li class="kern-navbar__item">
+                                <a class="kern-navbar__link" href="students.html">
+                                  <span class="material-symbols-rounded" aria-hidden="true">group</span>
+                                  <span class="kern-label">Schüler</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main class="app-layout__content kern-container">
+            <header class="page-header">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb__list">
+                  <li class="breadcrumb__item">
+                    <a class="breadcrumb__link" href="hub.html" aria-label="Zentrale">
+                      <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                    </a>
+                  </li>
+                  <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Schulen</li>
+                </ol>
+              </nav>
+              <h1 class="kern-heading-large">Schulen</h1>
+              <p class="kern-subline">Wechseln Sie zwischen Ihren Schulen und Rollen.</p>
+            </header>
+
+            <ul class="org-list kern-mt-md" aria-label="Ihre Schulen">
+              <li class="org-item org-item--active" aria-current="true">
+                <div class="org-logo" aria-hidden="true">BSZ</div>
+                <div class="org-info">
+                  <span class="org-info__name">BSZ Musterstadt</span>
+                  <span class="org-info__role">Meldestelle</span>
+                </div>
+                <div class="org-action">
+                  <span class="kern-badge kern-badge--info">
+                    <span class="kern-label kern-label--small">5 Inbox</span>
+                  </span>
+                  <span class="kern-badge kern-badge--success">
+                    <span class="kern-label kern-label--small">Aktiv</span>
+                  </span>
+                  <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="#">
+                    <span class="kern-label">Verwalten</span>
+                  </a>
+                </div>
+              </li>
+
+              <li class="org-item">
+                <div class="org-logo" aria-hidden="true">BSZ</div>
+                <div class="org-info">
+                  <span class="org-info__name">BSZ Musterstadt</span>
+                  <span class="org-info__role">Schule</span>
+                </div>
+                <div class="org-action">
+                  <span class="kern-badge kern-badge--warning">
+                    <span class="kern-label kern-label--small">8 Inbox</span>
+                  </span>
+                  <a class="kern-btn kern-btn--secondary kern-btn--x-small" href="inbox-school.html">
+                    <span class="kern-label">Wechseln</span>
+                  </a>
+                </div>
+              </li>
+
+              <li class="org-item org-item--muted">
+                <div class="org-logo" aria-hidden="true">BSN</div>
+                <div class="org-info">
+                  <span class="org-info__name">BSZ Neustadt</span>
+                  <span class="org-info__role">Schule · Verbunden</span>
+                </div>
+              </li>
+
+              <li class="org-item org-item--muted">
+                <div class="org-logo" aria-hidden="true">BFS</div>
+                <div class="org-info">
+                  <span class="org-info__name">BFS Westheim</span>
+                  <span class="org-info__role">Schule · Verbunden</span>
+                </div>
+              </li>
+
+              <li class="org-item org-item--muted">
+                <div class="org-logo" aria-hidden="true">OBH</div>
+                <div class="org-info">
+                  <span class="org-info__name">OBH Obenheim</span>
+                  <span class="org-info__role">Schule · Verbunden</span>
+                </div>
+              </li>
+
+              <li class="org-item org-item--muted">
+                <div class="org-logo" aria-hidden="true">FOS</div>
+                <div class="org-info">
+                  <span class="org-info__name">FOS Nordpark</span>
+                  <span class="org-info__role">Schule · Verbunden</span>
+                </div>
+              </li>
+            </ul>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const userMenu = document.getElementById("user-menu");
+      const userMenuTrigger = document.getElementById("user-menu-trigger");
+      userMenu.addEventListener("toggle", (e) => {
+        userMenuTrigger.setAttribute("aria-expanded", e.newState === "open");
+      });
+    </script>
+  </body>
+</html>
