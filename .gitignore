@@ -32,5 +32,7 @@
 !*.ttf
 !*.woff2
 
+!*.svg
+
 # ...even if they are in subdirectories
 !*/
