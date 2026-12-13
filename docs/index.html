@@ -4,68 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>StudentOS</title>
+    <link rel="icon" href="./prototype/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=upload,call_split,gavel,ios_share" />
+    <link rel="stylesheet" href="prototype/base.css" />
   </head>
-  <body>
-    <main>
-      <h1>StudentOS</h1>
-      <p>Zentrale Plattform für schulübergreifendes Schülermanagement.</p>
-      <nav>
-        <h2>Prototypen</h2>
-        <ul>
-          <li>
-            <a href="prototype/login/index.html" class="kern-link">
-              Anmelden
-              <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-            </a>
-            <p>Bestehende Nutzer melden sich mit E-Mail-Adresse und Passwort an.</p>
-          </li>
-          <li>
-            <a href="prototype/register/index.html" class="kern-link">
-              Registrieren
-              <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-            </a>
-            <p>Neue Nutzer legen ein Konto mit E-Mail-Adresse und Passwort an.</p>
-          </li>
-          <li>
-            <a href="prototype/otp/index.html" class="kern-link">
-              Zweistufige Authentifizierung
-              <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-            </a>
-            <p>Nach der Anmeldung wird ein Einmalcode aus einer Authenticator-App abgefragt.</p>
-          </li>
-          <li>
-            <a href="prototype/inbox/school/index.html" class="kern-link">
-              Inbox aus Sicht der Schule
-              <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-            </a>
-            <p>Schule nimmt zugewiesene Schüler an oder lehnt sie ab.</p>
-          </li>
-          <li>
-            <a href="prototype/inbox/index.html" class="kern-link">
-              Inbox aus Sicht der Meldestelle
-              <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-            </a>
-            <p>Meldestelle weist Schüler an Schulen zu oder lehnt sie endgültig ab.</p>
-          </li>
-          <li>
-            <a href="prototype/students/school/index.html" class="kern-link">
-              Schüler aus Sicht der Schule
-              <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-            </a>
-            <p>Schule sieht alle zugewiesenen Schüler im Überblick.</p>
-          </li>
-          <li>
-            <a href="prototype/students/index.html" class="kern-link">
-              Schüler aus Sicht der Meldestelle
-              <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
-            </a>
-            <p>Meldestelle verwaltet alle Schüler schulübergreifend.</p>
-          </li>
-        </ul>
-      </nav>
+  <body class="kern-flex kern-align-items-center kern-justify-content-center kern-min-h-screen kern-px-xl kern-py-xl">
+    <main class="kern-flex kern-flex-col kern-gap-xl" style="max-width: 32rem; width: 100%">
+      <img class="kern-align-self-start" src="prototype/studentos-logo-auto.svg" alt="StudentOS" style="height: 1.5rem; width: auto;" />
+      <div class="kern-flex kern-flex-col kern-gap-lg">
+        <h1 class="kern-heading-large">Schüleranmeldung zentral im Landkreis</h1>
+        <p class="kern-body kern-body--large kern-body--muted">
+          Die Meldestelle, Abteilungsleitungen und Sekretariate der Berufsschulen arbeiten in einem gemeinsamen Verfahren.
+        </p>
+      </div>
+      <ul class="kern-flex kern-flex-col kern-gap-md">
+        <li class="kern-flex kern-align-items-center kern-gap-md">
+          <span class="material-symbols-rounded" aria-hidden="true">upload</span>
+          <span class="kern-label kern-label--large">Import der Anmeldungen</span>
+        </li>
+        <li class="kern-flex kern-align-items-center kern-gap-md">
+          <span class="material-symbols-rounded" aria-hidden="true">call_split</span>
+          <span class="kern-label kern-label--large">Zuweisung an die Berufsschulen</span>
+        </li>
+        <li class="kern-flex kern-align-items-center kern-gap-md">
+          <span class="material-symbols-rounded" aria-hidden="true">gavel</span>
+          <span class="kern-label kern-label--large">Entscheidung der Schulen</span>
+        </li>
+        <li class="kern-flex kern-align-items-center kern-gap-md">
+          <span class="material-symbols-rounded" aria-hidden="true">ios_share</span>
+          <span class="kern-label kern-label--large">Export ins ASV-BW</span>
+        </li>
+      </ul>
+      <div class="kern-flex kern-flex-col kern-gap-xs">
+        <a class="kern-link" href="prototype/login.html">
+          Prototyp öffnen
+          <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
+        </a>
+        <p class="kern-body kern-body--muted">Alle Anmeldedaten funktionieren.</p>
+      </div>
     </main>
   </body>
 </html>

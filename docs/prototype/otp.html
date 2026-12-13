@@ -6,18 +6,19 @@
     <title>Sicherheitscode | StudentOS</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/kern.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/fonts/fira-sans.css" />
-    <link rel="stylesheet" href="../base.css" />
-    <link rel="stylesheet" href="../auth-card.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="auth-card.css" />
   </head>
   <body>
     <main>
       <div class="auth-card">
         <div class="auth-card__brand">
-          <h1 class="kern-title kern-title--large">Sicherheitscode eingeben</h1>
+          <img class="auth-card__logo" src="studentos-logo-auto.svg" alt="StudentOS" />
+          <h1 class="kern-title kern-title--medium">Sicherheitscode eingeben</h1>
           <p class="kern-body">Gib deinen Einmalcode ein.</p>
         </div>
         <hr class="kern-divider" />
-        <form action="../inbox/index.html" method="get">
+        <form action="hub.html" method="get">
           <div class="auth-card__fields">
             <div class="kern-form-input">
               <label class="kern-label" for="otp-1">Einmalcode</label>
@@ -88,7 +89,7 @@
               <button class="kern-btn kern-btn--block kern-btn--primary" type="submit">
                 <span class="kern-label">Bestätigen</span>
               </button>
-              <a class="kern-btn kern-btn--block kern-btn--tertiary" href="../login/index.html">
+              <a class="kern-btn kern-btn--block kern-btn--tertiary" href="login.html">
                 <span class="kern-label">Abbrechen</span>
               </a>
             </div>
