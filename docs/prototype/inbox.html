@@ -193,6 +193,15 @@
                       >
                         <span class="kern-label">Neu zuweisen</span>
                       </button>
+                      <button
+                        class="kern-btn kern-btn--tertiary kern-btn--x-small"
+                        commandfor="dialog-ablehnen"
+                        command="show-modal"
+                        aria-describedby="row-meier"
+                        type="button"
+                      >
+                        <span class="kern-label">Endgültig ablehnen</span>
+                      </button>
                     </td>
                   </tr>
 
@@ -329,6 +338,31 @@
         <footer class="kern-dialog__footer">
           <button class="kern-btn kern-btn--primary" type="submit">
             <span class="kern-label">Zuweisen</span>
+          </button>
+          <button class="kern-btn kern-btn--tertiary" formnovalidate type="submit">
+            <span class="kern-label">Abbrechen</span>
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="kern-dialog" id="dialog-ablehnen" aria-labelledby="dialog-ablehnen-title">
+      <header class="kern-dialog__header">
+        <h2 class="kern-title kern-title--large" id="dialog-ablehnen-title">Zuweisung endgültig ablehnen</h2>
+      </header>
+      <form method="dialog">
+        <section class="kern-dialog__body">
+          <p class="kern-body">
+            Der Schüler wird aus der Inbox entfernt und nicht mehr einer Schule zugewiesen. Diese Aktion kann nicht rückgängig gemacht werden.
+          </p>
+          <div class="kern-form-input kern-mt-md">
+            <label class="kern-label" for="ablehnen-grund">Grund <span class="kern-label kern-label--secondary">(optional)</span></label>
+            <textarea class="kern-form-input__input" id="ablehnen-grund" name="grund" rows="3" placeholder="Begründung der Ablehnung …"></textarea>
+          </div>
+        </section>
+        <footer class="kern-dialog__footer">
+          <button class="kern-btn kern-btn--primary" type="submit">
+            <span class="kern-label">Endgültig ablehnen</span>
           </button>
           <button class="kern-btn kern-btn--tertiary" formnovalidate type="submit">
             <span class="kern-label">Abbrechen</span>
