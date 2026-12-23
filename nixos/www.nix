@@ -1,7 +1,7 @@
 {
   buildpkgs,
   version,
-  pname ? "bit8bytes-www",
+  pname ? "studentos-www",
 }:
 buildpkgs.buildGoModule {
   pname = pname;
@@ -22,12 +22,16 @@ buildpkgs.buildGoModule {
     CGO_ENABLED = "0";
   };
 
+  postInstall = ''
+    mv $out/bin/www $out/bin/studentos-www
+  '';
+
   doCheck = true;
   checkFlags = [ "-short" ];
 
   meta = with buildpkgs.lib; {
-    description = "Landing page for bit8bytes.com";
-    homepage = "https://bit8bytes.com";
+    description = "Landing page for student-os.de";
+    homepage = "https://student-os.de";
     maintainers = with maintainers; [
       tobiasgleiter
     ];
