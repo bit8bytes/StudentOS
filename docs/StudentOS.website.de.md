@@ -1,4 +1,4 @@
-# StudentOS Website (https://studentos.eu)
+# StudentOS Website (https://student-os.de)
 
 ## Header
 
