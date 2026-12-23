@@ -27,11 +27,11 @@
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
-      nixosModules.www = import ./nixos/module.nix { inherit self; };
+      nixosModules.studentos-www = import ./nixos/module.nix { inherit self; };
 
       # Go binaries and Docker images built with Nix for all supported systems.
       packages = forAllSystems (system: {
-        www = import ./nixos/www.nix {
+        studentos-www = import ./nixos/www.nix {
           buildpkgs = nixpkgs-unstable.legacyPackages.${system};
           version = self.rev or self.dirtyRev or "dev";
         };
