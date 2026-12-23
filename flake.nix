@@ -1,39 +1,39 @@
 {
   description = "StudentOS";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   outputs =
     {
       self,
       nixpkgs,
+      nixpkgs-unstable,
     }:
     let
-      devSystems = [ "aarch64-darwin" ];
-      packageSystems = [
+      supportedSystems = [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      forSystems = systems: nixpkgs.lib.genAttrs systems;
-      version = self.rev or "dev";
+      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     in
     {
-      formatter = forSystems devSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
-
-      packages = forSystems packageSystems (system: {
-        www = import ./nixos/www.nix {
-          buildpkgs = nixpkgs.legacyPackages.${system};
-          inherit version;
+      # Local development shell with all required tools.
+      # Use `nix develop` to open the dev shell.
+      devShells = forAllSystems (system: {
+        default = import ./nixos/shells/dev.nix {
+          pkgs = nixpkgs-unstable.legacyPackages.${system};
         };
-        default = self.packages.${system}.www;
       });
+
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
       nixosModules.www = import ./nixos/module.nix { inherit self; };
 
-      # Local development shell with all required tools.
-      # Use `nix develop` to open the dev shell.
-      devShells = forSystems devSystems (system: {
-        default = import ./nixos/shells/dev.nix {
-          pkgs = nixpkgs.legacyPackages.${system};
+      # Go binaries and Docker images built with Nix for all supported systems.
+      packages = forAllSystems (system: {
+        www = import ./nixos/www.nix {
+          buildpkgs = nixpkgs-unstable.legacyPackages.${system};
+          version = self.rev or self.dirtyRev or "dev";
         };
       });
     };

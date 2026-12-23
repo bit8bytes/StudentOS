@@ -1,0 +1,36 @@
+# bit8bytes
+
+> bit8bytes entwickelt moderne Software für die digitale Schulverwaltung in Baden-Württemberg.
+
+## Produkt: StudentOS
+
+StudentOS ist eine schulübergreifende Verwaltungsplattform für den vollständigen Lebenszyklus von Schülerinnen und Schülern an berufsvorbereitenden Bildungsgängen. Die Plattform deckt Anmeldung, schulübergreifende Zuweisung und Datenexport nach ASV-BW ab. Sie läuft vollständig Open Source im eigenen Rechenzentrum des Schulträgers – ohne Cloud-Abhängigkeit, ohne Telemetrie.
+
+Unterstützte Bildungsgänge: AVdual, AV-P, VABO.
+
+- [StudentOS – Produktübersicht](https://bit8bytes.com/product): Module und Funktionsumfang
+- [Betriebsmodelle](https://bit8bytes.com/operating-models): Enterprise- und Open-Source-Optionen für Schulträger
+
+## Beschaffung
+
+StudentOS ist über EVB-IT-Verträge (Dienstleistung, Erstellung, Pflege S) beschaffbar. Damit ist der Vergabeprozess für öffentliche Träger rechtssicher und ohne aufwendige Ausschreibung abbildbar.
+
+## Lizenzierung
+
+Feste Pflegepauschale pro Modul. Keine nutzerabhängigen oder schulabhängigen Kosten. Kein Vendor-Lock-in.
+
+## Datenschutz & Betrieb
+
+Alle Schülerdaten werden ausschließlich auf den Systemen des Schulträgers verarbeitet. DSGVO-konform, ohne Abhängigkeit von US-Cloud-Anbietern.
+
+## Kontakt
+
+[hello@bit8bytes.com](mailto:hello@bit8bytes.com)
+
+## Weitere Seiten
+
+- [Startseite](https://bit8bytes.com/): Überblick über bit8bytes und StudentOS
+- [FAQ](https://bit8bytes.com/faq): Häufige Fragen zu AVdual, VABO, AV-P und StudentOS
+- [Über uns](https://bit8bytes.com/about): Team, Modell und Vorgehen
+- [Impressum](https://bit8bytes.com/imprint)
+- [Datenschutzerklärung](https://bit8bytes.com/privacy)
