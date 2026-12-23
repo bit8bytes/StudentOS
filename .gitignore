@@ -18,13 +18,19 @@
 
 !README.md
 !README.*.md
+!*.website.*.md
 !LICENSE
 
 !Makefile
+!*.mk
+
+!.golangci.yml
+!.prettierrc
 
 !.github/
 !.github/**
 
+!*.tmpl
 !*.html
 !*.css
 !*.js
@@ -32,6 +38,7 @@
 !*.ttf
 !*.woff2
 
+!*.ico
 !*.svg
 
 # ...even if they are in subdirectories
