@@ -8,6 +8,8 @@ import (
 	"github.com/klauspost/compress/gzhttp"
 )
 
+// Files holds all embedded static assets.
+//
 //go:embed fonts img static styles
 var Files embed.FS
 

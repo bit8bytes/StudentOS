@@ -64,4 +64,3 @@ func getRobotsTxt(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	_, _ = fmt.Fprint(w, "User-agent: *\nAllow: /\n\nSitemap: https://bit8bytes.com/sitemap.xml\n")
 }
-
