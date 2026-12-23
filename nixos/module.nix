@@ -6,11 +6,11 @@
   ...
 }:
 let
-  cfg = config.services.bit8bytes-www;
+  cfg = config.services.studentos-www;
 in
 {
-  options.services.bit8bytes-www = {
-    enable = lib.mkEnableOption "bit8bytes www";
+  options.services.studentos-www = {
+    enable = lib.mkEnableOption "studentos www";
     port = lib.mkOption {
       type = lib.types.port;
       default = 8080;
@@ -18,11 +18,11 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    systemd.services.bit8bytes-www = {
-      description = "bit8bytes landing page";
+    systemd.services.studentos-www = {
+      description = "studentos landing page";
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
-        ExecStart = "${self.packages.${pkgs.system}.www}/bin/www server --port ${toString cfg.port}";
+        ExecStart = "${self.packages.${pkgs.system}.studentos-www}/bin/studentos-www server --port ${toString cfg.port}";
         DynamicUser = true;
         Restart = "on-failure";
       };
