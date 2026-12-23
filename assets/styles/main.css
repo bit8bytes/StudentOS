@@ -1,4 +1,70 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     color: var(--kern-color-layout-text-default);
     font-family: var(--kern-typography-font-family-default);
+    margin: 0;
+}
+
+.material-symbols-rounded {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    -webkit-font-smoothing: antialiased;
+    color: currentColor;
+}
+
+.material-symbols-rounded.material-symbols-rounded--lg {
+    font-size: 56px;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+}
+
+.material-symbols-rounded--primary {
+    color: var(--kern-color-action-default-contextual);
+}
+
+.header-logo {
+    max-height: 32px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.product-layers-img {
+    max-width: 320px;
+    width: 100%;
+}
+
+.hero {
+    background-image: url('/assets/img/hero-bg.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+mark {
+    background-color: transparent;
+    background-image: linear-gradient(var(--kern-color-yellow-100), var(--kern-color-yellow-100));
+    background-size: 100% 55%;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    color: inherit;
+    padding: 0 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+    mark {
+        background-image: linear-gradient(var(--kern-color-yellow-600), var(--kern-color-yellow-600));
+    }
 }

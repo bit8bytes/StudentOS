@@ -9,18 +9,26 @@
 # But not these files...
 !/.gitignore
 
-!*.go
-!go.sum
-!go.mod
-
 !*.nix
 !flake.lock
 
+!*.go
+!*.s
+!*.tmpl
+!go.sum
+!go.mod
+
 !README.md
 !README.*.md
+!*.website.*.md
 !LICENSE
 
 !Makefile
+!*.mk
+
+!.golangci.yml
+!.prettierrc
+!.prettierignore
 
 !.github/
 !.github/**
@@ -32,7 +40,15 @@
 !*.ttf
 !*.woff2
 
+!*.ico
 !*.svg
+
+!*.png
+!*.jpeg
+!*.jpg
+
+!*.xml
+!*.txt
 
 # ...even if they are in subdirectories
 !*/
