@@ -92,7 +92,7 @@ Subline: StudentOS ist Open Source – kostenlos nutzbar für alle. Schulträger
 Der Landkreis oder Schulträger stellt die Serverinfrastruktur bereit. bit8bytes übernimmt Updates und Erreichbarkeit – verbindlich geregelt per EVB-IT Pflege S.
 
 - Infrastruktur verbleibt beim Träger
-- bit8bytes verantwortet Updates und Verfügbarkeit
+- bit8bytes verantwortet Updates
 - Vertragsgrundlage: EVB-IT Pflege S
 - Garantierte Reaktionszeiten – klar definiert, verbindlich eingehalten
 
