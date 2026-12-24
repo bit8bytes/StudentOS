@@ -34,7 +34,11 @@ body {
 }
 
 .header-logo {
-    max-height: 32px;
+    max-height: 24px;
+}
+
+.footer-logo {
+    max-height: 48px;
 }
 
 .text-center {
