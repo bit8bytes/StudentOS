@@ -1,0 +1,21 @@
+@media (prefers-color-scheme: light) {
+    :root {
+        --kern-color-action-default: var(--kern-color-turquois-600);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --kern-color-action-default: var(--kern-color-turquois-300);
+    }
+}
+
+[data-kern-theme=light],
+.kern-light {
+    --kern-color-action-default: var(--kern-color-turquois-600);
+}
+
+[data-kern-theme=dark],
+.kern-dark {
+    --kern-color-action-default: var(--kern-color-turquois-300);
+}
