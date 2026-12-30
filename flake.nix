@@ -20,7 +20,7 @@
       # Local development shell with all required tools.
       # Use `nix develop` to open the dev shell.
       devShells = forAllSystems (system: {
-        default = import ./nixos/shells/dev.nix {
+        default = import ./nixos/shell.nix {
           pkgs = nixpkgs-unstable.legacyPackages.${system};
         };
       });

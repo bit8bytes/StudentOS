@@ -6,7 +6,7 @@ pkgs.mkShellNoCC {
     git
     go
     reflex
-    prettier
+    djlint
     golangci-lint
   ];
   shellHook = ''

@@ -27,8 +27,7 @@
 !*.mk
 
 !.golangci.yml
-!.prettierrc
-!.prettierignore
+!.djlintrc
 
 !.github/
 !.github/**
