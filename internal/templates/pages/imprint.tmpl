@@ -1,5 +1,6 @@
-{{ define "lang" }}de{{ end }} {{ define "title" }}Impressum{{ end }} {{ define "description" }}Impressum und rechtliche
-Angaben der bit8bytes GmbH i.G.{{ end }} {{ define "page" }}
+{{ define "lang" }}de{{ end }} {{ define "seo" }}
+<link rel="canonical" href="https://student-os.de/imprint" />
+{{ end }} {{ define "title" }}Impressum{{ end }} {{ define "description" }}Impressum und rechtliche Angaben der bit8bytes GmbH i.G.{{ end }} {{ define "page" }}
 <main>
   <section class="kern-container kern-mt-xl kern-pb-xl">
     <div class="kern-row kern-justify-content-center">
@@ -8,56 +9,57 @@ Angaben der bit8bytes GmbH i.G.{{ end }} {{ define "page" }}
         <div class="kern-flex kern-flex-col kern-gap-lg">
           <div class="kern-flex kern-flex-col kern-gap-md">
             <h2 class="kern-heading-medium">Herausgeber</h2>
-            <div>
-              <p class="kern-body--large kern-body--bold">bit8bytes GmbH i.G.</p>
-              <p class="kern-body--large">Teckstraße 27</p>
-              <p class="kern-body--large">74385 Pleidelsheim</p>
-              <p class="kern-body--large">
-                <a class="kern-link" href="mailto:hello@bit8bytes.com">
-                  <span class="kern-icon kern-icon--mail" aria-hidden="true"></span>
-                  hello@bit8bytes.com
-                </a>
-              </p>
-            </div>
+            <address class="kern-body--large">
+              bit8bytes GmbH i.G.
+              <br />
+              Teckstraße 27
+              <br />
+              74385 Pleidelsheim
+              <br />
+              <a class="kern-link" href="mailto:hello@bit8bytes.com">
+                <span class="kern-icon kern-icon--mail" aria-hidden="true"></span>
+                hello@bit8bytes.com
+              </a>
+            </address>
           </div>
-
           <div class="kern-flex kern-flex-col kern-gap-md">
             <h2 class="kern-heading-medium">Vertretungsberechtigter</h2>
             <div>
-              <p class="kern-body--large kern-body--bold">Tobias Gleiter</p>
-              <p class="kern-body--large">Geschäftsführung</p>
+              <p class="kern-body--large">
+                Tobias Gleiter
+                <br />
+                Geschäftsführung
+              </p>
             </div>
           </div>
-
           {{- /* Nach GmbH-Eintragung ins Handelsregister einkommentieren:
-          <div class="kern-flex kern-flex-col kern-gap-md">
-            <h2 class="kern-heading-medium">Registereintrag</h2>
-            <p class="kern-body--large">Handelsregister: Amtsgericht [Amtsgericht eintragen]</p>
-            <p class="kern-body--large">Registernummer: HRB [Nummer eintragen]</p>
-          </div>
-          */ -}} {{- /* Nach Umsatzsteuer-Registrierung einkommentieren:
-          <div class="kern-flex kern-flex-col kern-gap-md">
-            <h2 class="kern-heading-medium">USt-ID-Nr.</h2>
-            <p class="kern-body--large">
-              Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE[Nummer eintragen]
-            </p>
-          </div>
-          */ -}}
-
+                                                          <div class="kern-flex kern-flex-col kern-gap-md">
+                                                    <h2 class="kern-heading-medium">Registereintrag</h2>
+                                            <p class="kern-body--large">Handelsregister: Amtsgericht [Amtsgericht eintragen]</p>
+                                    <p class="kern-body--large">Registernummer: HRB [Nummer eintragen]</p>
+                                  </div>
+                                                          */ -}} {{- /* Nach Umsatzsteuer-Registrierung einkommentieren:
+                                                          <div class="kern-flex kern-flex-col kern-gap-md">
+                                                    <h2 class="kern-heading-medium">USt-ID-Nr.</h2>
+                                                    <p class="kern-body--large">
+                                                      Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE[Nummer eintragen]
+                                                    </p>
+                                                  </div>
+                                                          */ -}}
           <div class="kern-flex kern-flex-col kern-gap-md">
             <h2 class="kern-heading-medium">Inhaltlich verantwortlich</h2>
-            <div>
-              <p class="kern-body--large kern-body--bold">Tobias Gleiter</p>
-              <p class="kern-body--large">Teckstraße 27</p>
-              <p class="kern-body--large">74385 Pleidelsheim</p>
-            </div>
+            <address class="kern-body--large">
+              <strong>Tobias Gleiter</strong>
+              <br />
+              Teckstraße 27
+              <br />
+              74385 Pleidelsheim
+            </address>
           </div>
-
           <div class="kern-flex kern-flex-col kern-gap-md">
             <h2 class="kern-heading-medium">Design und Programmierung</h2>
             <p class="kern-body--large">bit8bytes GmbH i.G., Pleidelsheim</p>
           </div>
-
           <div class="kern-flex kern-flex-col kern-gap-md">
             <h2 class="kern-heading-medium">Urheberrecht</h2>
             <p class="kern-body--large">
@@ -72,7 +74,6 @@ Angaben der bit8bytes GmbH i.G.{{ end }} {{ define "page" }}
               Rechteinhabers nicht vervielfältigt, öffentlich zugänglich gemacht oder öffentlich wiedergegeben werden.
             </p>
           </div>
-
           <div class="kern-flex kern-flex-col kern-gap-md">
             <h2 class="kern-heading-medium">Haftung für Inhalte</h2>
             <p class="kern-body--large">
@@ -88,7 +89,6 @@ Angaben der bit8bytes GmbH i.G.{{ end }} {{ define "page" }}
               bleiben hiervon unberührt.
             </p>
           </div>
-
           <div class="kern-flex kern-flex-col kern-gap-md">
             <h2 class="kern-heading-medium">Haftung für Links</h2>
             <p class="kern-body--large">

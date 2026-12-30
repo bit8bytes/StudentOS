@@ -1,34 +1,22 @@
 {{ define "lang" }}de{{ end }} {{ define "seo" }}
+<link rel="canonical" href="https://student-os.de/" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://bit8bytes.com/" />
-<meta property="og:title" content="Bildungsgänge wie AVdual, VABO und AV-P schulübergreifend verwalten." />
-<meta
-  property="og:description"
-  content="StudentOS ist die Verwaltungsplattform für berufsvorbereitende Bildungsgänge an Beruflichen Schulen in Baden-Württemberg – von der Anmeldung über die Zuweisung bis zum ASV-BW-Export, datenschutzkonform und ohne Cloud-Abhängigkeit."
-/>
+<meta property="og:url" content="https://student-os.de/" />
+<meta property="og:title"
+      content="Schülerverwaltung für AVdual, VABO und AV-P | StudentOS" />
+<meta property="og:description"
+      content="StudentOS ist die schulübergreifende Verwaltungsplattform für berufsvorbereitende Bildungsgänge an Beruflichen Schulen in Baden-Württemberg – von der Anmeldung über die Zuweisung bis zum ASV-BW-Export." />
 <meta property="og:locale" content="de_DE" />
-<meta property="og:site_name" content="bit8bytes" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Bildungsgänge wie AVdual, VABO und AV-P schulübergreifend verwalten." />
-<meta
-  name="twitter:description"
-  content="StudentOS ist die Verwaltungsplattform für berufsvorbereitende Bildungsgänge an Beruflichen Schulen in Baden-Württemberg – von der Anmeldung über die Zuweisung bis zum ASV-BW-Export, datenschutzkonform und ohne Cloud-Abhängigkeit."
-/>
-<meta name="twitter:image" content="https://bit8bytes.com/assets/img/bit8bytes-lockup-dark-1200-627-og.png" />
-<meta property="og:image" content="https://bit8bytes.com/assets/img/bit8bytes-lockup-dark-1200-627-og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="627" />
-<meta property="og:image:alt" content="bit8bytes – Schulen digitalisieren. Schritt für Schritt." />
-<link rel="canonical" href="https://bit8bytes.com/" />
+<meta property="og:site_name" content="StudentOS" />
 <script type="application/ld+json" nonce="{{ .Nonce }}">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "bit8bytes",
-    "url": "https://bit8bytes.com",
+    "url": "https://student-os.de",
     "email": "hello@bit8bytes.com",
-    "description": "bit8bytes entwickelt moderne Softwarelösungen für die digitale Schulverwaltung an Beruflichen Schulen in Baden-Württemberg.",
-    "areaServed": {
+    "description": "bit8bytes entwickelt ausschließlich für Schulen und Schulträger in Baden-Württemberg – EVB-IT-konform, Open Source und ohne Cloud-Abhängigkeit.",
+  "areaServed": {
       "@type": "State",
       "name": "Baden-Württemberg"
     }
@@ -41,32 +29,35 @@
     "name": "StudentOS",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
-    "description": "Schulübergreifende Verwaltungsplattform für Anmeldung, Zuweisung und Übergabe von Schülerinnen und Schülern in berufsvorbereitenden Bildungsgängen (AVdual, VABO, AV-P) an Beruflichen Schulen in Baden-Württemberg.",
+    "description": "Schulübergreifende Verwaltungsplattform für Anmeldung, Zuweisung und ASV-BW-Export von Schülerinnen und Schülern in berufsvorbereitenden Bildungsgängen (AVdual, VABO, AV-P) an Beruflichen Schulen in Baden-Württemberg.",
     "offers": {
       "@type": "Offer",
       "priceCurrency": "EUR"
     }
   }
 </script>
-{{ end }} {{ define "title" }}StudentOS – Bildungsgänge wie AVdual, VABO und AV-P für Berufliche Schulen{{ end }} {{
+{{ end }} {{ define "title" }}Schülerverwaltung für AVdual, VABO und AV-P{{ end }} {{
 define "description" }}StudentOS ist die schulübergreifende Verwaltungsplattform für berufsvorbereitende Bildungsgänge
 an Beruflichen Schulen in Baden-Württemberg – von der Anmeldung über die Zuweisung bis zum ASV-BW-Export.{{ end }} {{
-define "page" }}
+  define "page" }}
 <main>
-  <section
-    class="hero hero-bg-svg kern-h-screen kern-flex kern-flex-col kern-align-items-center kern-justify-content-center"
-  >
+  <section class="hero hero-bg-svg kern-h-screen kern-flex kern-flex-col kern-align-items-center kern-justify-content-center">
     <div class="kern-container">
       <div class="kern-row">
         <div class="kern-col-xl-8 kern-col-sm-12 kern-flex kern-flex-col kern-gap-md">
-          <span class="kern-preline kern-preline--small">Für Berufliche Schulen in Baden-Württemberg.</span>
           <h1 class="kern-heading-display">
-            <mark>Einmal erfassen.</mark>
+            <mark>Schüler erfassen.</mark>
             <br />
             Zentral verwalten.
           </h1>
           <p class="kern-subline kern-subline--large">
-            Weniger manuelle Arbeit, mehr Überblick: Anmeldungen in Bildungsgängen wie AVdual, VABO und AV-P zentral verwalten und exportieren.
+            Weniger manuelle Arbeit, mehr Überblick: Schülerinnen und Schüler in Bildungsgängen wie
+            <abbr title="Ausbildungsvorbereitung dual">AVdual</abbr>,
+            <abbr title="Vorqualifizierungsjahr Arbeit und Beruf ohne Deutschkenntnisse">VABO</abbr> und
+            <abbr title="Ausbildungsvorbereitung mit Praktikum">AV-P</abbr>
+            schulübergreifend verwalten und nach
+            <abbr title="Amtliche Schulverwaltung Baden-Württemberg">ASV-BW</abbr>
+            exportieren für Berufliche Schulen in Baden-Württemberg.
           </p>
           <div class="kern-flex kern-gap-md kern-flex-wrap">
             <a class="kern-btn kern-btn--primary" href="/product">
@@ -74,145 +65,75 @@ define "page" }}
               <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
             </a>
           </div>
-          <div class="kern-flex kern-gap-md kern-flex-wrap">
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
-              DSGVO-Konform
-            </span>
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
-              Open-Source
-            </span>
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
-              ASV-BW-Konform
-            </span>
-          </div>
         </div>
       </div>
     </div>
   </section>
-
   <section>
     <div class="kern-container kern-pt-xl kern-pb-xl">
       <div class="kern-row kern-justify-content-center">
         <div class="kern-col-sm-12 kern-col-xl-10 kern-flex kern-flex-col kern-gap-lg">
-          <h2 class="kern-heading-large">Wie es heute läuft</h2>
+          <h2 class="kern-heading-large">Manuell, fehleranfällig, intransparent.</h2>
           <p class="kern-body--large">
-            Anmeldungen kommen per Papier oder CSV. Die Koordinationsstelle führt alles manuell zusammen und informiert die jeweiligen Schulen. Die Schulen entscheiden selbst über die Annahme. Duplikate werden schwer erkannt, Schüler melden sich mehrfach an. Der aktuelle Stand einer Anmeldung ist kaum nachvollziehbar, die Kommunikation nicht einheitlich.
+            Anmeldungen kommen per Papier oder <abbr title="Comma-Separated Values">CSV</abbr>. Die Koordinationsstelle führt alles manuell zusammen und informiert
+            die jeweiligen Schulen. Die Schulen entscheiden selbst über die Annahme. Duplikate werden schwer erkannt,
+            Schülerinnen und Schüler melden sich mehrfach an. Der aktuelle Stand einer Anmeldung ist kaum nachvollziehbar, die
+            Kommunikation nicht einheitlich.
           </p>
-          <div class="kern-flex kern-gap-md kern-flex-wrap">
-            <span class="kern-badge kern-badge--warning">
-              <span class="kern-icon kern-icon--warning" aria-hidden="true"></span>
-              <span class="kern-label">Kein Überblick</span>
-            </span>
-            <span class="kern-badge kern-badge--warning">
-              <span class="kern-icon kern-icon--warning" aria-hidden="true"></span>
-              <span class="kern-label">Duplikate unerkannt</span>
-            </span>
-            <span class="kern-badge kern-badge--warning">
-              <span class="kern-icon kern-icon--warning" aria-hidden="true"></span>
-              <span class="kern-label">Hoher Zeitaufwand</span>
-            </span>
-          </div>
-          <a class="kern-link" href="/product#wie-es-heute-läuft">
-            Das kennen Sie?
+          <a class="kern-link" href="/product#advantages">
+            Zu den Vorteilen
             <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
           </a>
         </div>
       </div>
     </div>
   </section>
-
   <section>
     <div class="kern-container kern-pt-xl kern-pb-xl">
       <div class="kern-row kern-justify-content-center">
         <div class="kern-col-sm-12 kern-col-xl-10 kern-flex kern-flex-col kern-gap-lg">
-          <h2 class="kern-heading-large">Wie es mit <mark>StudentOS</mark> läuft</h2>
+          <h2 class="kern-heading-large">Digital, automatisiert, nachvollziehbar.</h2>
           <p class="kern-body--large">
-            Anmeldungen werden digital erfasst, Duplikate automatisch erkannt, kein manueller Aufwand mehr. Die Zuweisung läuft zentral und ist für alle Beteiligten jederzeit nachvollziehbar. Am Ende exportieren Sie die Schülerdaten direkt ASV-BW-konform, ohne Medienbruch.
+            Anmeldungen werden digital erfasst, Duplikate automatisch erkannt. Jede Schule pflegt ihre Schülerdaten
+            eigenständig. Die Zuweisung läuft zentral und ist für alle Beteiligten jederzeit nachvollziehbar. Am Ende
+            exportieren Sie die Schülerdaten direkt
+            <abbr title="Amtliche Schulverwaltung Baden-Württemberg">ASV-BW</abbr>-konform, ohne Medienbruch.
           </p>
-          <div class="kern-flex kern-gap-md kern-flex-wrap">
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
-              <span class="kern-label">Mehr Überblick</span>
-            </span>
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
-              <span class="kern-label">Hohe Datenqualität</span>
-            </span>
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-icon kern-icon--success" aria-hidden="true"></span>
-              <span class="kern-label">Zeitersparnis</span>
-            </span>
-          </div>
-          <a class="kern-link" href="/product">
-            Zum Produkt
+          <a class="kern-link" href="/product#core-system">
+            Zum Kernsystem
             <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
           </a>
         </div>
       </div>
     </div>
   </section>
-
   <section>
     <div class="kern-container kern-pt-xl kern-pb-xl">
       <div class="kern-row kern-justify-content-center">
         <div class="kern-col-sm-12 kern-col-xl-10 kern-flex kern-flex-col kern-gap-lg">
-          <h2 class="kern-heading-large">Alles in einem System.</h2>
+          <h2 class="kern-heading-large">Von der Anmeldung bis zum Abschluss.</h2>
           <p class="kern-body--large">
-            StudentOS zentralisiert die schulübergreifende Schülerverwaltung – von der Anmeldung bis zum ASV-BW-Export.
-            Ein Kernsystem, sechs Module, kein Medienbruch.
+            <dfn>StudentOS</dfn> zentralisiert die schulübergreifende Schülerverwaltung, von der Anmeldung bis zum Abschluss mit
+            <abbr title="Amtliche Schulverwaltung Baden-Württemberg">ASV-BW</abbr>-Export.
+            Ein Kernsystem, erweiterbar durch neue Module, kein Medienbruch.
           </p>
-          <div class="kern-flex kern-gap-md kern-flex-wrap">
-            <span class="kern-badge kern-badge--info">
-              <span class="kern-label">Aufnahme</span>
-            </span>
-            <span class="kern-badge kern-badge--info">
-              <span class="kern-label">Verlauf</span>
-            </span>
-            <span class="kern-badge kern-badge--info">
-              <span class="kern-label">Schülerakte</span>
-            </span>
-            <span class="kern-badge kern-badge--info">
-              <span class="kern-label">Kommunikation</span>
-            </span>
-            <span class="kern-badge kern-badge--info">
-              <span class="kern-label">Vorlage</span>
-            </span>
-            <span class="kern-badge kern-badge--info">
-              <span class="kern-label">Export</span>
-            </span>
-          </div>
-          <a class="kern-link" href="/product#module">
-            Alle Module ansehen
+          <a class="kern-link" href="/product#features">
+            Funktionen ansehen
             <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
           </a>
         </div>
       </div>
     </div>
   </section>
-
   <section>
     <div class="kern-container kern-pt-xl kern-pb-xl">
       <div class="kern-row kern-justify-content-center">
         <div class="kern-col-sm-12 kern-col-xl-10 kern-flex kern-flex-col kern-gap-lg">
-          <h2 class="kern-heading-large">Betriebsmodelle</h2>
+          <h2 class="kern-heading-large">Selbst betrieben oder betreut.</h2>
           <p class="kern-body--large">
-            StudentOS ist Open Source – kostenlos nutzbar für alle. Schulträger, die professionellen Betrieb benötigen,
+            <dfn>StudentOS</dfn> ist Open Source, kostenlos nutzbar für alle. Schulträger, die professionellen Betrieb benötigen,
             schließen einen Pflegevertrag nach EVB-IT Pflege S ab.
           </p>
-          <div class="kern-flex kern-gap-md kern-flex-wrap">
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-label">Einfach</span>
-            </span>
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-label">Sicher</span>
-            </span>
-            <span class="kern-badge kern-badge--success">
-              <span class="kern-label">Open-Source</span>
-            </span>
-          </div>
           <a class="kern-link" href="/operating-models">
             Betriebsmodelle ansehen
             <span class="kern-icon kern-icon--arrow-forward" aria-hidden="true"></span>
