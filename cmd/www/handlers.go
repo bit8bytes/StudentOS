@@ -45,6 +45,10 @@ func (app *application) getPrivacy(w http.ResponseWriter, r *http.Request) *http
 	return app.html.Render(w, r, http.StatusOK, "pages/privacy.tmpl", app.newTemplateData(r))
 }
 
+func (app *application) getAbout(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/about.tmpl", app.newTemplateData(r))
+}
+
 func getSitemapXML(w http.ResponseWriter, _ *http.Request) {
 	data, _ := assets.Files.ReadFile("static/sitemap.xml")
 	w.Header().Set("Content-Type", "application/xml; charset=utf-8")

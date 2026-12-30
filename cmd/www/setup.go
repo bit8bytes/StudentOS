@@ -54,6 +54,7 @@ func parseTemplates() (*template.Template, map[string]*template.Template, error)
 		{file: "pages/operating-models.tmpl", layout: layouts.Landing},
 		{file: "pages/imprint.tmpl", layout: layouts.Landing},
 		{file: "pages/privacy.tmpl", layout: layouts.Landing},
+		{file: "pages/about.tmpl", layout: layouts.Landing},
 		{file: "pages/not-found.tmpl", layout: layouts.Center},
 		{file: "pages/error.tmpl", layout: layouts.Center},
 	}

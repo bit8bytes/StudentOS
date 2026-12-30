@@ -18,6 +18,7 @@ func (app *application) routes() http.Handler {
 	htmlMux.HandleFunc("GET /operating-models", app.html.Handle(app.getOperatingModels))
 	htmlMux.HandleFunc("GET /imprint", app.html.Handle(app.getImprint))
 	htmlMux.HandleFunc("GET /privacy", app.html.Handle(app.getPrivacy))
+	htmlMux.HandleFunc("GET /about", app.html.Handle(app.getAbout))
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /sitemap.xml", getSitemapXML)
